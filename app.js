@@ -2552,11 +2552,16 @@ function peopleLoad() {
         const usersVal = (res[0] && res[0].val()) || {};
         const push = res[1] || { ok: false, val: {} };
         const log = res[2] || { ok: false, byUid: {} };
+        let ghostCount = 0;
         const list = Object.keys(usersVal).map(function (key) {
             const rec = usersVal[key] || {};
             const st = rec.state || {};
             const me = st.user || {};
             const joined = me.joinedAt || rec.joinedAt || rec.createdAt || '';
+            const name = String(rec.name || me.name || '').trim();
+            /* الأجهزة اللي فتحت التطبيق ولسه ما سجّلتش بيكتب لها التطبيق نود فاضي
+               (من غير اسم ومن غير تاريخ تسجيل) — دي مش مسجّلين ومش بتتحسب */
+            if (!name && !joined) { ghostCount++; return null; }
             const p = push.val[key] || null;
             let notif = null;
             let notifAt = 0;
@@ -2572,7 +2577,7 @@ function peopleLoad() {
             }
             return {
                 uid: key,
-                name: String(rec.name || me.name || '').trim(),
+                name: name,
                 joined: joined,
                 joinedMs: joined ? (Date.parse(String(joined)) || 0) : 0,
                 updatedMs: Number(rec.updatedAt || 0),
@@ -2581,12 +2586,14 @@ function peopleLoad() {
                 notifFrom: notifFrom
             };
         });
+        const people = list.filter(function (u) { return u !== null; });
         /* الأحدث الأول: تاريخ التسجيل، ولو مش متسجّل نرجع لآخر نشاط */
-        list.sort(function (a, b) { return (b.joinedMs || b.updatedMs) - (a.joinedMs || a.updatedMs); });
-        const pages = Math.max(1, Math.ceil(list.length / PEOPLE_PAGE_SIZE));
+        people.sort(function (a, b) { return (b.joinedMs || b.updatedMs) - (a.joinedMs || a.updatedMs); });
+        const pages = Math.max(1, Math.ceil(people.length / PEOPLE_PAGE_SIZE));
         peopleState = {
             state: 'ok',
-            list: list,
+            list: people,
+            ghosts: ghostCount,
             page: Math.min(peopleState.page || 0, pages - 1),
             pushOk: push.ok,
             logOk: log.ok
@@ -2661,7 +2668,8 @@ function peopleCard() {
             + '<span class="prayer-time" style="font-size:15px;color:var(--ink);font-weight:600">' + latn(onCount) + '</span></div>'
             + rows + pager
             + (note ? '<p class="muted">' + note + '</p>' : '')
-            + (unknownCount ? '<p class="muted">' + latn(unknownCount) + ' من غير حالة معروفة.</p>' : '');
+            + (peopleState.ghosts ? '<p class="muted">وفي ' + latn(peopleState.ghosts) + ' أجهزة فتحوا التطبيق ولسه ما سجّلوش — مش محسوبين في العدد.</p>' : '')
+            + (unknownCount ? '<p class="muted">و' + latn(unknownCount) + ' من غير حالة معروفة.</p>' : '');
     }
     return '<section class="card"><div class="card-head"><span class="label">المسجّلين</span>'
         + '<button class="chip" data-act="people-refresh">تحديث</button></div>' + body + '</section>'
