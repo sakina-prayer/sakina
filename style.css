@@ -1,0 +1,2102 @@
+/* سَكينة — نبيتي وذهبي. كل الألوان هنا، غيّرها من هنا بس. */
+:root {
+    --burgundy: #470d19;
+    --burgundy-deep: #2b060e;
+    --burgundy-light: #6a1626;
+    --gold: #d3a94f;
+    --gold-light: #f0d79a;
+    --gold-deep: #a87c28;
+    --page: #faf7f2;
+    --card: #ffffff;
+    --ink: #241a17;
+    --ink-2: #7c6d64;
+    --hairline: rgba(36, 26, 23, 0.09);
+    --radius: 20px;
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: "Segoe UI", "Noto Kufi Arabic", "Cairo", "Tahoma", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+}
+
+.app {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 18px 16px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.boot {
+    padding: 60px 0;
+    text-align: center;
+    color: var(--ink-2);
+}
+
+/* ---------- العنوان ---------- */
+.head {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.head h1 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.head .sub {
+    font-size: 13px;
+    color: var(--ink-2);
+}
+
+.head .next-line {
+    font-size: 13.5px;
+    color: var(--gold-deep);
+    font-weight: 600;
+}
+
+/* ---------- الكارت النبيتي ---------- */
+.hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    padding: 14px 16px 16px;
+    color: #f3e3c8;
+    background: radial-gradient(125% 85% at 50% -12%, var(--burgundy-light) 0%, var(--burgundy) 46%, var(--burgundy-deep) 100%);
+    box-shadow: 0 22px 44px -30px rgba(43, 6, 14, 0.85);
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(240, 215, 154, 0.35) 1px, transparent 1px);
+    background-size: 26px 26px;
+    opacity: 0.3;
+    -webkit-mask-image: radial-gradient(85% 65% at 50% 26%, #000 10%, transparent 72%);
+    mask-image: radial-gradient(85% 65% at 50% 26%, #000 10%, transparent 72%);
+}
+
+.hero-top {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.season {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    color: var(--gold-light);
+    border: 1px solid rgba(211, 169, 79, 0.45);
+    background: rgba(211, 169, 79, 0.08);
+}
+
+.season-next {
+    font-size: 11.5px;
+    color: rgba(243, 227, 200, 0.72);
+}
+
+.beads {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 2px 0 4px;
+}
+
+.hero-row {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.hero-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.stage {
+    font-size: 20px;
+    font-weight: 700;
+    color: #f9e7b6;
+}
+
+.streak {
+    font-size: 12.5px;
+    color: rgba(243, 227, 200, 0.72);
+}
+
+.bar {
+    position: relative;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+    margin-top: 4px;
+}
+
+.bar > i {
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, var(--gold-deep), var(--gold-light));
+    border-radius: 999px;
+}
+
+.hero-left {
+    font-size: 12px;
+    color: rgba(243, 227, 200, 0.8);
+    margin-top: 6px;
+}
+
+.dots {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+    justify-content: flex-end;
+}
+
+.dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    color: rgba(243, 227, 200, 0.55);
+    border: 1px solid rgba(211, 169, 79, 0.35);
+}
+
+.dot.on {
+    background: linear-gradient(180deg, var(--gold-light), var(--gold));
+    color: var(--burgundy-deep);
+    border-color: transparent;
+    font-weight: 700;
+}
+
+.hero-note {
+    position: relative;
+    font-size: 12.5px;
+    color: rgba(243, 227, 200, 0.66);
+    border-top: 1px solid rgba(211, 169, 79, 0.2);
+    padding-top: 10px;
+    margin-top: 12px;
+    line-height: 1.7;
+}
+
+/* ---------- الكروت ---------- */
+.card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: 0 14px 30px -26px rgba(36, 26, 23, 0.45);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card.tight {
+    gap: 8px;
+}
+
+.card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.card-head .label {
+    font-size: 12px;
+    color: var(--ink-2);
+}
+
+.card h2 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.card p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--ink);
+}
+
+.muted {
+    font-size: 12.5px;
+    color: var(--ink-2);
+    line-height: 1.7;
+}
+
+/* ---------- الأزرار ---------- */
+.btn {
+    appearance: none;
+    border: 1px solid var(--hairline);
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 11px 16px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: transform 120ms ease, background 160ms ease;
+}
+
+.btn:active {
+    transform: scale(0.985);
+}
+
+.btn.primary {
+    background: linear-gradient(180deg, var(--burgundy-light), var(--burgundy));
+    color: var(--gold-light);
+    border-color: transparent;
+}
+
+.btn.gold {
+    background: linear-gradient(180deg, var(--gold-light), var(--gold));
+    color: var(--burgundy-deep);
+    border-color: transparent;
+}
+
+.btn.ghost {
+    background: transparent;
+}
+
+.btn.small {
+    padding: 7px 12px;
+    font-size: 13px;
+    border-radius: 11px;
+}
+
+.btn.wide {
+    width: 100%;
+}
+
+.btn[disabled] {
+    opacity: 0.5;
+    cursor: default;
+}
+
+/* ---------- الحقول ---------- */
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field label {
+    font-size: 12.5px;
+    color: var(--ink-2);
+}
+
+.field input {
+    font: inherit;
+    font-size: 16px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid var(--hairline);
+    background: #fdfbf8;
+    color: var(--ink);
+    text-align: right;
+}
+
+.field input:focus {
+    outline: 2px solid rgba(211, 169, 79, 0.45);
+    outline-offset: 1px;
+}
+
+.error {
+    font-size: 12.5px;
+    color: #b3261e;
+}
+
+/* ---------- التابات ---------- */
+.tabs {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 20;
+    display: flex;
+    gap: 4px;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    background: rgba(250, 247, 242, 0.94);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--hairline);
+}
+
+.tabs .tab {
+    flex: 1 1 0;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 12.5px;
+    color: var(--ink-2);
+    padding: 10px 2px;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.tabs .tab.active {
+    background: linear-gradient(180deg, var(--burgundy-light), var(--burgundy));
+    color: var(--gold-light);
+    font-weight: 700;
+}
+
+/* ---------- السبحة ---------- */
+.tap-wrap {
+    display: grid;
+    place-items: center;
+    padding: 6px 0 2px;
+}
+
+.tap {
+    position: relative;
+    width: 232px;
+    height: 232px;
+    max-width: 74vw;
+    max-height: 74vw;
+    border: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 30%, var(--burgundy-light), #3a0813 72%);
+    box-shadow: 0 0 0 2px rgba(211, 169, 79, 0.55), 0 20px 44px -20px rgba(58, 8, 19, 0.75), inset 0 0 46px rgba(255, 255, 255, 0.07);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+}
+
+.tap:active {
+    transform: scale(0.98);
+}
+
+.tap svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.tap svg circle {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 7;
+    stroke-linecap: round;
+}
+
+.tap-count {
+    font-size: 58px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--gold-light);
+    font-variant-numeric: tabular-nums;
+}
+
+.tap-hint {
+    font-size: 12px;
+    color: rgba(243, 227, 200, 0.65);
+}
+
+/* ---------- شرائح الاختيار ---------- */
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chip {
+    appearance: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 9px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--hairline);
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.chip.active {
+    background: linear-gradient(180deg, var(--gold-light), var(--gold));
+    border-color: transparent;
+    color: var(--burgundy-deep);
+}
+
+/* ---------- الصلوات ---------- */
+.prayer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--hairline);
+}
+
+.prayer-row:last-child {
+    border-bottom: 0;
+}
+
+.prayer-name {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.prayer-time {
+    font-size: 13px;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+}
+
+.check {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1.5px solid var(--hairline);
+    background: #fff;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    color: transparent;
+    font-size: 16px;
+}
+
+.check.on {
+    background: linear-gradient(180deg, var(--gold-light), var(--gold));
+    border-color: transparent;
+    color: var(--burgundy-deep);
+}
+
+.check.static {
+    cursor: default;
+    border-style: dashed;
+}
+
+/* ---------- الذكر ---------- */
+.dhikr {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--hairline);
+}
+
+.dhikr:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.dhikr-text {
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.dhikr-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.dhikr-count {
+    font-size: 13px;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+}
+
+.mini-bar {
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(36, 26, 23, 0.08);
+    overflow: hidden;
+    flex: 1 1 auto;
+    max-width: 140px;
+}
+
+.mini-bar > i {
+    display: block;
+    height: 100%;
+    background: var(--gold);
+}
+
+/* ---------- شارات ---------- */
+.badge {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--gold-deep);
+    background: rgba(211, 169, 79, 0.14);
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.note {
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: var(--ink-2);
+    background: #f6f2ea;
+    border-radius: 14px;
+    padding: 12px 14px;
+}
+
+.note strong {
+    color: var(--ink);
+}
+
+.verse {
+    font-size: 17px;
+    line-height: 1.9;
+    font-weight: 600;
+}
+
+.source {
+    font-size: 12px;
+    color: var(--ink-2);
+}
+
+.install {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #fff;
+    border: 1px dashed rgba(211, 169, 79, 0.7);
+    border-radius: 16px;
+    padding: 12px 14px;
+}
+
+.install span {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media (min-width: 720px) {
+    .app {
+        max-width: 520px;
+    }
+}
+
+/* الخرزة اللي بتنزل لما تدوس */
+.falling-bead {
+    animation: bead-fall 520ms cubic-bezier(0.4, 0.1, 0.7, 1) forwards;
+}
+
+@keyframes bead-fall {
+    0% { transform: translateY(0); opacity: 0; }
+    15% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateY(78px); opacity: 0; }
+}
+
+/* ---------- قائمة الأذكار ---------- */
+.back {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    color: var(--gold-deep);
+    font-size: 13px;
+    padding: 0 0 2px;
+    cursor: pointer;
+    text-align: start;
+    align-self: flex-start;
+}
+
+.favorite {
+    background: linear-gradient(160deg, var(--burgundy-light), var(--burgundy-deep));
+    color: var(--gold-light);
+    border: 0;
+}
+
+.fav-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.fav-icon {
+    font-size: 24px;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 13px;
+}
+
+.fav-name {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.fav-meta {
+    font-size: 12.5px;
+    color: rgba(243, 227, 200, 0.78);
+}
+
+.favorite .bar {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.favorite .bar i {
+    background: linear-gradient(90deg, var(--gold-deep), var(--gold-light));
+}
+
+.set-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.set-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    appearance: none;
+    border: 0;
+    border-bottom: 1px solid var(--hairline);
+    background: transparent;
+    font: inherit;
+    padding: 12px 2px;
+    cursor: pointer;
+    text-align: start;
+}
+
+.set-row:last-child {
+    border-bottom: 0;
+}
+
+.set-icon {
+    font-size: 20px;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    display: grid;
+    place-items: center;
+    background: rgba(211, 169, 79, 0.14);
+    border-radius: 11px;
+}
+
+.set-body {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.set-name {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.set-meta {
+    font-size: 12px;
+    color: var(--ink-2);
+}
+
+.set-chev {
+    color: var(--gold-deep);
+    font-size: 20px;
+    flex: 0 0 auto;
+}
+
+/* ---------- تنبيه كل صلاة ---------- */
+.prayer-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.bell {
+    appearance: none;
+    border: 0;
+    background: rgba(36, 26, 23, 0.05);
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
+    cursor: pointer;
+    opacity: 0.42;
+    line-height: 1;
+}
+
+.bell.on {
+    opacity: 1;
+    background: rgba(211, 169, 79, 0.2);
+}
+
+/* ---------- خرز السبحة في صف ---------- */
+.bead-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    padding: 4px 0 2px;
+}
+
+.bead-row .b {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(36, 26, 23, 0.12);
+    display: block;
+}
+
+.bead-row .b.on {
+    background: radial-gradient(circle at 35% 30%, var(--gold-light), var(--gold-deep));
+    box-shadow: 0 1px 3px rgba(168, 124, 40, 0.4);
+}
+
+/* ---------- التقويم ---------- */
+.cal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.cal-title {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.cal-title b {
+    font-size: 15.5px;
+}
+
+.cal-title span {
+    font-size: 12px;
+    color: var(--ink-2);
+}
+
+.cal-nav {
+    appearance: none;
+    border: 0;
+    background: rgba(211, 169, 79, 0.14);
+    color: var(--gold-deep);
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    font-size: 18px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.cal-week {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    font-size: 10.5px;
+    color: var(--ink-2);
+    text-align: center;
+    margin-bottom: 6px;
+}
+
+.cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.cal-cell {
+    appearance: none;
+    border: 1px solid var(--hairline);
+    background: #fff;
+    border-radius: 11px;
+    padding: 5px 0 3px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    cursor: pointer;
+    font: inherit;
+}
+
+.cal-cell b {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.cal-cell i {
+    font-size: 10px;
+    font-style: normal;
+    color: var(--ink-2);
+}
+
+.cal-cell.today {
+    border-color: var(--gold);
+}
+
+.cal-cell.sel {
+    background: linear-gradient(180deg, var(--burgundy-light), var(--burgundy));
+    border-color: var(--burgundy);
+}
+
+.cal-cell.sel b,
+.cal-cell.sel i {
+    color: var(--gold-light);
+}
+
+.cal-sel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--hairline);
+    font-size: 13px;
+}
+
+.conv-row {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr 1fr;
+    gap: 6px;
+    margin: 8px 0;
+}
+
+.conv-row select {
+    font: inherit;
+    font-size: 13px;
+    padding: 9px 6px;
+    border-radius: 11px;
+    border: 1px solid var(--hairline);
+    background: #fff;
+    color: var(--ink);
+}
+
+.conv-out {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+    color: var(--ink-2);
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--hairline);
+}
+
+.conv-out b {
+    color: var(--ink);
+}
+
+/* ---------- القبلة ---------- */
+.compass-card {
+    text-align: center;
+}
+
+.compass-wrap {
+    display: grid;
+    place-items: center;
+    padding: 2px 0 8px;
+}
+
+.compass {
+    width: min(72vw, 290px);
+    height: auto;
+}
+
+.compass .c-ring {
+    fill: #fff;
+    stroke: rgba(36, 26, 23, 0.07);
+    stroke-width: 2;
+}
+
+.compass .c-ring-2 {
+    fill: none;
+    stroke: rgba(211, 169, 79, 0.35);
+    stroke-width: 1.5;
+}
+
+.compass .c-ticks line {
+    stroke: rgba(36, 26, 23, 0.22);
+    stroke-width: 1.6;
+}
+
+.compass .c-letter {
+    font-size: 15px;
+    font-weight: 700;
+    fill: var(--ink-2);
+    text-anchor: middle;
+}
+
+.compass .c-needle {
+    fill: var(--gold-deep);
+}
+
+.compass .c-kaaba {
+    fill: var(--burgundy);
+}
+
+.compass .c-hub {
+    fill: var(--ink);
+}
+
+.compass-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 2px 0 10px;
+}
+
+.compass-stats div {
+    background: rgba(211, 169, 79, 0.1);
+    border-radius: 12px;
+    padding: 9px 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.compass-stats b {
+    font-size: 15px;
+    color: var(--ink);
+}
+
+.compass-stats span {
+    font-size: 10.5px;
+    color: var(--ink-2);
+}
+
+/* ---------- شاشة صلّ الآن ---------- */
+.fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: radial-gradient(120% 80% at 50% 0%, var(--burgundy-light), var(--burgundy-deep) 70%);
+    color: var(--gold-light);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: calc(22px + env(safe-area-inset-top)) 22px calc(26px + env(safe-area-inset-bottom));
+}
+
+.fs-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    color: rgba(243, 227, 200, 0.7);
+}
+
+.fs-x {
+    appearance: none;
+    border: 0;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--gold-light);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.fs-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+}
+
+.fs-label {
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: rgba(243, 227, 200, 0.7);
+}
+
+.fs-name {
+    margin: 0;
+    font-size: 30px;
+}
+
+.fs-time {
+    font-size: clamp(52px, 17vw, 74px);
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1.05;
+    letter-spacing: -1px;
+}
+
+.fs-count {
+    font-size: 14px;
+    color: rgba(243, 227, 200, 0.8);
+}
+
+.fs-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.fs-actions .btn.ghost {
+    color: var(--gold-light);
+    border-color: rgba(243, 227, 200, 0.3);
+}
+
+/* ---------- تابات أكتر من ٥ ---------- */
+.tabs {
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.tabs .tab {
+    flex: 1 0 auto;
+    min-width: 60px;
+    font-size: 12px;
+}
+
+.ic {
+    width: 17px;
+    height: 17px;
+    display: block;
+    color: currentColor;
+}
+
+.set-icon .ic,
+.fav-icon .ic {
+    width: 20px;
+    height: 20px;
+    color: var(--gold-deep);
+}
+
+.fav-icon .ic {
+    color: var(--gold-light);
+}
+
+.bell .ic {
+    width: 16px;
+    height: 16px;
+}
+
+/* ---------- القرآن ---------- */
+.quran-bar .chips {
+    margin-bottom: 4px;
+}
+
+.quran-body {
+    padding: 4px 2px;
+}
+
+.ayah {
+    padding: 12px 4px;
+    border-bottom: 1px solid var(--hairline);
+}
+
+.ayah:last-child {
+    border-bottom: 0;
+}
+
+.ayah.playing {
+    background: rgba(211, 169, 79, 0.1);
+    border-radius: 14px;
+}
+
+.ayah-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.ayah-n {
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(211, 169, 79, 0.16);
+    color: var(--gold-deep);
+    font-size: 12px;
+    font-weight: 700;
+    flex: 0 0 26px;
+}
+
+.ayah-src {
+    flex: 1 1 auto;
+    font-size: 11px;
+    color: var(--ink-2);
+}
+
+.ayah-play {
+    appearance: none;
+    border: 0;
+    background: rgba(211, 169, 79, 0.16);
+    color: var(--gold-deep);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 12px;
+    cursor: pointer;
+    flex: 0 0 32px;
+}
+
+.ayah-play.on {
+    background: var(--burgundy);
+    color: var(--gold-light);
+}
+
+.ayah-text {
+    margin: 0;
+    font-size: 19px;
+    line-height: 2.1;
+    color: var(--ink);
+    font-family: "Amiri Quran", "Amiri", "Scheherazade New", "Traditional Arabic", serif;
+}
+
+.surah-num {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold-deep);
+}
+
+/* ===== طبقة الصقل النهائي: مسافات، ظلال، أزرار، شريط تابات بأيقونات ===== */
+:root {
+    --shadow-1: 0 1px 2px rgba(36, 26, 23, 0.05), 0 10px 26px -16px rgba(36, 26, 23, 0.28);
+    --shadow-2: 0 2px 6px rgba(36, 26, 23, 0.06), 0 22px 44px -24px rgba(71, 13, 25, 0.45);
+    --gold-grad: linear-gradient(180deg, #e7c579, #c99a3c);
+    --burgundy-grad: linear-gradient(160deg, var(--burgundy-light), var(--burgundy-deep));
+}
+
+body {
+    background:
+        radial-gradient(120% 55% at 50% 0%, #fffdfa 0%, var(--page) 60%) fixed;
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+}
+
+.app {
+    gap: 14px;
+    padding: 16px 14px 8px;
+}
+
+.head h1 {
+    font-size: 25px;
+    letter-spacing: -0.3px;
+}
+
+.head .sub {
+    font-size: 12.5px;
+    line-height: 1.7;
+}
+
+.card {
+    border-radius: 22px;
+    padding: 16px;
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-1);
+}
+
+.card.tight {
+    padding: 14px;
+}
+
+.card-head {
+    margin-bottom: 10px;
+    align-items: center;
+}
+
+.muted {
+    font-size: 12.5px;
+    line-height: 1.75;
+}
+
+.btn {
+    min-height: 44px;
+    border-radius: 14px;
+    font-weight: 600;
+    transition: transform 0.12s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn.gold {
+    background: var(--gold-grad);
+    color: #3a1a06;
+    border: 0;
+    box-shadow: 0 8px 18px -10px rgba(201, 154, 60, 0.95);
+}
+
+.btn.primary {
+    background: var(--burgundy-grad);
+    color: var(--gold-light);
+    border: 0;
+    box-shadow: 0 10px 22px -14px rgba(71, 13, 25, 0.95);
+}
+
+.btn.small {
+    min-height: 36px;
+    border-radius: 12px;
+    padding: 6px 14px;
+    font-size: 12.5px;
+}
+
+.btn.ghost {
+    border: 1px solid var(--hairline);
+    background: #fff;
+    color: var(--ink);
+}
+
+.chip {
+    min-height: 34px;
+    border-radius: 999px;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.12s ease;
+}
+
+.chip:active {
+    transform: scale(0.97);
+}
+
+.hero {
+    border-radius: 26px;
+    box-shadow: var(--shadow-2);
+}
+
+.prayer-row {
+    padding: 11px 0;
+}
+
+.prayer-name {
+    font-size: 14.5px;
+    font-weight: 600;
+}
+
+.prayer-time {
+    font-size: 12.5px;
+}
+
+.tabs {
+    gap: 2px;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    box-shadow: 0 -10px 26px -20px rgba(36, 26, 23, 0.5);
+}
+
+.tabs .tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 58px;
+    padding: 7px 6px;
+    font-size: 10.5px;
+    line-height: 1;
+    border-radius: 14px;
+    color: var(--ink-2);
+}
+
+.tabs .tab svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+
+.tabs .tab.active {
+    background: var(--burgundy-grad);
+    color: var(--gold-light);
+    box-shadow: 0 8px 18px -12px rgba(71, 13, 25, 0.9);
+}
+
+:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+    border-radius: 10px;
+}
+
+.set-row,
+.cal-cell,
+.ayah-play,
+.bell,
+.cal-nav,
+.fs-x,
+.back {
+    transition: background 0.18s ease, transform 0.12s ease;
+}
+
+.cal-cell:active,
+.set-row:active {
+    transform: scale(0.99);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+    }
+}
+
+/* شريط التابات: ٨ أقسام في صف واحد من غير سكرول */
+.tabs {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 2px;
+    overflow: visible;
+}
+
+.tabs .tab {
+    min-width: 0;
+    padding: 6px 1px;
+    font-size: 9.5px;
+    gap: 3px;
+}
+
+.tabs .tab svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* على الشاشات الكبيرة: شريط التابات في نفس عرض المحتوى */
+@media (min-width: 520px) {
+    .tabs {
+        max-width: 480px;
+        margin-inline: auto;
+        border-radius: 18px 18px 0 0;
+        border: 1px solid var(--hairline);
+        border-bottom: 0;
+    }
+}
+
+/* شريط التابات: ٧ أقسام للزوار، ٨ لصاحب التطبيق */
+.tabs.tabs-7 {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.tabs.tabs-8 {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+
+/* ---------- صقل العرض للجمهور ---------- */
+.card-head .label {
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.head h1 {
+    font-size: 27px;
+    letter-spacing: -0.2px;
+}
+
+.head .sub {
+    line-height: 1.65;
+}
+
+.card h2 {
+    font-size: 20px;
+}
+
+.stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    text-align: center;
+    padding: 2px 0;
+}
+
+.stat-row > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.stat-row b {
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--burgundy);
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-row span {
+    font-size: 11.5px;
+    color: var(--ink-2);
+}
+
+.set-body .mini-bar {
+    max-width: none;
+    height: 5px;
+    margin-top: 2px;
+}
+
+.mini-bar > i {
+    background: linear-gradient(90deg, var(--gold), var(--gold-deep));
+}
+
+.set-meta {
+    font-size: 12px;
+}
+
+.compass .c-letter {
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.prayer-time {
+    font-variant-numeric: tabular-nums;
+}
+
+.set-list p.muted {
+    padding: 10px 2px;
+}
+
+.tabs.tabs-8 .tab {
+    font-size: 11.5px;
+    padding: 10px 0;
+}
+
+.tabs.tabs-7 .tab {
+    font-size: 12px;
+}
+
+.btn.gold {
+    box-shadow: 0 10px 22px -16px rgba(168, 124, 40, 0.95);
+}
+
+.field input[type="search"] {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+/* ---------- شاشة السبحة الجديدة ---------- */
+.card.scene {
+    background: radial-gradient(125% 85% at 50% -12%, var(--burgundy-light) 0%, var(--burgundy) 46%, var(--burgundy-deep) 100%);
+    box-shadow: 0 22px 44px -30px rgba(43, 6, 14, 0.85);
+    padding: 12px 14px 16px;
+}
+
+.tasbih-scene {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    width: 100%;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+.tasbih-scene svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.scene-num {
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--gold-light);
+    font-variant-numeric: tabular-nums;
+}
+
+.scene-hint {
+    font-size: 12.5px;
+    color: rgba(243, 227, 200, 0.72);
+}
+
+.droplet-fly {
+    animation: q-drop 620ms cubic-bezier(.45, .05, .85, .5) forwards;
+}
+
+@keyframes q-drop {
+    0% { transform: translate(0, 0) scale(1); opacity: 1; }
+    70% { opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(.68); opacity: .12; }
+}
+
+/* ---------- نصائح دينية ---------- */
+.tip {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--hairline);
+}
+
+.tip:first-child { padding-top: 2px; }
+.tip:last-child { border-bottom: 0; padding-bottom: 2px; }
+
+.tip-kind {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold-deep);
+}
+
+.tip-text {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.95;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.tip.ayah .tip-text {
+    font-family: "Noto Naskh Arabic", "Traditional Arabic", "Scheherazade New", serif;
+    font-size: 18px;
+    line-height: 2.1;
+}
+
+.tip-ref {
+    font-size: 11.5px;
+    color: var(--ink-2);
+}
+
+.tabs .tab span {
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+/* ---------- صفحة واحدة: شبكة الأقسام ---------- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.grid-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    min-height: 112px;
+    padding: 14px 14px 12px;
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: 18px;
+    box-shadow: 0 14px 30px -26px rgba(36, 26, 23, 0.45);
+    font: inherit;
+    text-align: right;
+    cursor: pointer;
+}
+
+.grid-card:active {
+    transform: scale(0.99);
+}
+
+.grid-ic {
+    width: 38px;
+    height: 38px;
+    margin-bottom: 4px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    background: rgba(211, 169, 79, 0.16);
+    color: var(--gold-deep);
+}
+
+.grid-ic svg {
+    width: 20px;
+    height: 20px;
+}
+
+.grid-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.grid-meta {
+    font-size: 11.5px;
+    color: var(--ink-2);
+}
+
+.grid-chev {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    font-size: 15px;
+    color: var(--gold-deep);
+    opacity: 0.75;
+}
+
+.sheet-bar {
+    display: flex;
+}
+
+.sheet-bar .back {
+    padding-inline: 0;
+}
+
+body {
+    padding-bottom: calc(20px + env(safe-area-inset-bottom));
+}
+
+/* ---------- تفاصيل صفحة واحدة ---------- */
+.grid-card.wide {
+    grid-column: span 2;
+    min-height: 78px;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+}
+
+.grid-card.wide .grid-ic {
+    margin-bottom: 0;
+}
+
+.grid-card.wide .grid-name {
+    margin-inline-end: auto;
+}
+
+.sheet-bar .back {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--gold-deep);
+    background: rgba(211, 169, 79, 0.14);
+    border-radius: 999px;
+    padding: 6px 12px 6px 14px;
+}
+
+/* ---------- أذكار بعد الصلاة ---------- */
+.salah-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--hairline);
+}
+
+.salah-row:first-child { padding-top: 2px; }
+.salah-row:last-child { border-bottom: 0; padding-bottom: 2px; }
+
+.salah-text {
+    font-size: 17px;
+    line-height: 1.95;
+    font-weight: 600;
+    color: var(--ink);
+    font-family: "Noto Naskh Arabic", "Traditional Arabic", "Scheherazade New", serif;
+}
+
+.salah-verse {
+    margin: 0;
+    font-size: 15px;
+    line-height: 2.05;
+    color: var(--ink-2);
+    font-family: "Noto Naskh Arabic", "Traditional Arabic", "Scheherazade New", serif;
+}
+
+.salah-foot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.salah-count {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold-deep);
+    min-width: 48px;
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: right;
+}
+
+.salah-row.done .salah-text { color: var(--ink-2); }
+
+.grid-prog {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-inline-end: 8px;
+    flex: 0 0 auto;
+    width: 72px;
+}
+
+.grid-card.wide {
+    flex-wrap: wrap;
+}
+
+.grid-card.wide .grid-prog {
+    flex: 0 0 100%;
+    order: 9;
+    width: auto;
+    margin: 2px 0 0;
+}
+
+.grid-prog .mini-bar { max-width: none; }
+
+.grid-prog-n {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold-deep);
+}
+
+/* قسم التعافي */
+.card.sacred {
+    border-color: rgba(168, 124, 40, 0.35);
+    background: linear-gradient(180deg, rgba(168, 124, 40, 0.07), rgba(168, 124, 40, 0.02));
+}
+.recovery-count {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 2px 0 6px;
+}
+.recovery-count b {
+    font-size: 40px;
+    line-height: 1.1;
+    color: var(--gold-deep);
+}
+.recovery-count span {
+    font-size: 14px;
+    color: var(--ink-2);
+}
+.recovery-steps {
+    margin: 4px 0 0;
+    padding-inline-start: 20px;
+    display: grid;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+.sacred-strip {
+    margin: 0 0 12px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: rgba(168, 124, 40, 0.13);
+    color: var(--gold-deep);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.75;
+}
+.today-card .card-head .label {
+    font-size: 13px;
+}
+
+/* سطر الرعاية فوق كل حاجة — سطرين: الجهة ثم الاسم بحروف مفرّقة */
+.credit {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 16px 16px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+}
+.credit-main {
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--ink);
+    letter-spacing: 0.1px;
+}
+.credit-rule {
+    display: block;
+    width: 22px;
+    height: 1px;
+    background: rgba(168, 124, 40, 0.55);
+}
+.credit-name {
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 3.2px;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+}
+
+/* عنوان التطبيق بيفتح الإعدادات */
+.app-title {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    /* الضغطة المطولة على الاسم مدخل الإدارة — من غير تحديد نص ولا قائمة كوول */
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+/* زرار التثبيت */
+.install-row {
+    width: 100%;
+    justify-content: center;
+}
+
+/* ---------- شاشة الإقلاع: الاسم تحت الإبريق ---------- */
+#boot {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: radial-gradient(120% 80% at 50% 18%, #5d1523 0%, #400c15 55%, #2c0710 100%);
+  color: #d9b45f;
+  transition: opacity .3s ease;
+  opacity: 1;
+}
+#boot.hide { opacity: 0; pointer-events: none; }
+#boot.gone { display: none; }
+.boot-vessel { width: 92px; height: 92px; color: #d9b45f; }
+.boot-name {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  color: #e8c979;
+  text-shadow: 0 1px 0 rgba(0,0,0,.35);
+}
+.boot-rule {
+  width: 46px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(217,180,95,0), #d9b45f, rgba(217,180,95,0));
+}
+
+/* ---------- ترحيب ثابت في أول الرئيسية ---------- */
+.greet {
+  margin: -4px 2px 12px;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--gold-deep);
+  letter-spacing: .2px;
+}
+
+/* ══════════ مراجعة تشطيب الشاشات الداخلية ══════════ */
+.head { margin-bottom: 12px; }
+.head h1 { font-size: 26px; line-height: 1.25; letter-spacing: -.2px; }
+.head .sub { font-size: 12.5px; color: var(--ink-2); }
+
+.card { padding: 15px 16px; border-radius: 18px; }
+.card.tight { padding: 11px 13px; }
+.card-head { margin-bottom: 8px; }
+.card-head .label { font-size: 12.5px; font-weight: 700; letter-spacing: .1px; }
+.card-head .badge { font-size: 11px; padding: 3px 9px; }
+.card h2 { font-size: 19px; line-height: 1.5; margin: 0; }
+.card p { font-size: 14px; line-height: 1.75; margin: 0; }
+.muted { font-size: 12.8px; line-height: 1.7; }
+.chips { gap: 8px; }
+
+/* إيقاع رأسي موحّد بين الكروت */
+section.card + section.card,
+.card + .card,
+section.card + .card,
+.card + section.card { margin-top: 10px; }
+
+/* شريط التقدم */
+.bar { height: 6px; border-radius: 99px; background: rgba(36, 26, 23, .08); overflow: hidden; }
+.bar > i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--gold), var(--gold-deep)); }
+
+/* شريط أوضاع القرآن + البحث في كارت واحد */
+.quran-bar { display: flex; flex-direction: column; gap: 10px; }
+.quran-bar .field { margin: 0; }
+.quran-bar .field input { width: 100%; }
+
+/* بطاقة السؤال: أوضح وأقرب */
+.card.checkin h2 { font-size: 18.5px; }
+.card.checkin .chips { margin-top: 2px; }
+
+/* ---------- قفل الإدارة: رقم سري ---------- */
+.card.pin-card { padding-bottom: 14px; }
+.badge.warn { background: rgba(178, 58, 46, .1); color: #b23a2e; border-color: rgba(178, 58, 46, .22); }
+.pin-dots { display: flex; gap: 12px; justify-content: center; margin: 10px 0 16px; }
+.pin-dot {
+    width: 13px; height: 13px; border-radius: 50%;
+    background: rgba(36, 26, 23, .1); border: 1px solid rgba(36, 26, 23, .14);
+    transition: background .12s ease, transform .12s ease;
+}
+.pin-dot.on { background: var(--gold-deep); border-color: var(--gold-deep); transform: scale(1.08); }
+.pin-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; direction: ltr; }
+.pin-key {
+    appearance: none; border: 1px solid rgba(36, 26, 23, .1); background: #fff;
+    border-radius: 14px; padding: 14px 0; font-family: inherit; font-size: 21px;
+    font-weight: 600; color: var(--ink); cursor: pointer;
+    box-shadow: 0 1px 2px rgba(36, 26, 23, .04);
+}
+.pin-key:active { background: rgba(211, 169, 79, .14); }
+.pin-key.ghost { color: var(--ink-2); font-size: 18px; }
+
+/* خطوات فتح الإذن من إعدادات المتصفح */
+.gate-steps { margin: 8px 18px 12px; padding: 0; color: var(--ink-2); font-size: 14px; line-height: 1.95; }
+.gate-steps li { list-style: decimal; margin-bottom: 2px; }
+
+/* سويتش تذكير الأذكار */
+.switch-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(36, 26, 23, .07);
+}
+.switch-text { min-width: 0; }
+.switch-title { font-size: 15px; font-weight: 600; color: var(--ink); }
+.switch-sub { font-size: 12.5px; color: var(--ink-2); margin-top: 2px; }
+.switch {
+    flex: 0 0 auto; width: 50px; height: 30px; border-radius: 99px; border: 0;
+    background: rgba(36, 26, 23, .16); position: relative; cursor: pointer;
+    transition: background .16s ease; padding: 0; -webkit-tap-highlight-color: transparent;
+}
+.switch i {
+    position: absolute; top: 3px; right: 3px; width: 24px; height: 24px; border-radius: 50%;
+    background: #fff; box-shadow: 0 1px 3px rgba(36, 26, 23, .22);
+    transition: transform .16s ease;
+}
+.switch.on { background: var(--gold-deep); }
+.switch.on i { transform: translateX(-20px); }
+
+/* كارت مشاركة إنجاز الأذكار */
+.card.share-card { background: linear-gradient(160deg, #3d161b, #240f13 70%); border-color: rgba(211,169,79,.25); }
+.card.share-card .card-head .label { color: #f0d79a; }
+.card.share-card .verse { color: rgba(243,227,200,.9); }
+.card.share-card .badge { background: rgba(211,169,79,.18); color: #f0d79a; border-color: rgba(211,169,79,.35); }
+
+/* قسم الأدعية */
+.dua-row {
+    display: block; width: 100%; text-align: right; background: none; border: 0;
+    border-bottom: 1px solid rgba(36, 26, 23, .07); padding: 13px 0; cursor: pointer;
+    font-family: inherit; position: relative;
+}
+.dua-row:last-child { border-bottom: 0; }
+.dua-title { display: block; font-size: 15.5px; font-weight: 600; color: var(--ink); }
+.dua-prev { display: block; font-size: 12.5px; color: var(--ink-2); margin-top: 3px; line-height: 1.7; padding-left: 18px; }
+.dua-row .grid-chev { position: absolute; left: 0; top: 50%; transform: translateY(-50%); }
+
+/* صفحة عن التطبيق */
+.about-card { background: linear-gradient(160deg, #3d161b, #240f13 70%); border-color: rgba(211,169,79,.22); }
+.card .about-title { font-size: 18px; font-weight: 700; color: #f0d79a; margin: 2px 0 10px; line-height: 1.7; }
+.card .about-line { font-size: 14.5px; color: rgba(243,227,200,.82); line-height: 2; margin: 0 0 10px; }
+.card .about-line:last-child { margin-bottom: 0; color: rgba(243,227,200,.6); font-size: 13.5px; }
+.card .about-line.credit { color: rgba(240,215,154,.85); font-size: 14px; font-weight: 600; margin-top: 8px; }
+.card .about-url { direction: ltr; text-align: left; font-size: 13.5px; color: var(--ink-2); margin: 0 0 10px; word-break: break-all; }
+
+/* ================= بار التنقل السفلي (موبايل) ================= */
+.nav-bar {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 40;
+    display: flex;
+    gap: 2px;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, rgba(43, 6, 14, 0.95), rgba(43, 6, 14, 0.99));
+    border-top: 1px solid rgba(211, 169, 79, 0.26);
+    box-shadow: 0 -10px 28px rgba(26, 4, 9, 0.3);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+}
+
+.nav-item {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 6px 2px 5px;
+    background: none;
+    border: 0;
+    border-radius: 14px;
+    color: rgba(243, 227, 200, 0.6);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 0.18s ease, background 0.18s ease;
+}
+
+.nav-item svg {
+    width: 22px;
+    height: 22px;
+}
+
+.nav-item.on {
+    color: #e9c983;
+    background: rgba(211, 169, 79, 0.13);
+}
+
+.nav-item.on svg {
+    filter: drop-shadow(0 0 7px rgba(226, 190, 118, 0.4));
+}
+
+.nav-item:active {
+    transform: scale(0.96);
+}
+
+body {
+    padding-bottom: calc(86px + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 720px) {
+    .nav-bar {
+        display: none;
+    }
+    body {
+        padding-bottom: 20px;
+    }
+}
+
+/* ---------- الإدارة: قايمة المسجّلين ---------- */
+.admin-person {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 9px 2px;
+    border-bottom: 1px solid rgba(43, 6, 14, 0.07);
+}
+
+.admin-person:last-child {
+    border-bottom: 0;
+}
+
+.admin-person-name {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.admin-person-meta {
+    font-size: 12px;
+    font-weight: 600;
+    color: #8a7460;
+}

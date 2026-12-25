@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سَكينة — مواقيت وأذكار</title>
+<meta name="theme-color" content="#2b060e">
+<meta name="description" content="مواقيت الصلاة، سبحة، أذكار، وختمة — في تطبيق واحد.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="سَكينة">
+<link rel="stylesheet" href="style.css">
+
+<!-- ═══════════════════════════════════════════════════════════════
+     ١) كود فايربيز — الكود الوحيد اللي محتاج تعدّله
+     افتح Firebase Console → Project settings → Your apps → Web app
+     وانسخ القيم دي، وحط databaseURL كمان (Realtime Database → الرابط اللي فوق).
+     لو سيبتها زي ما هي، التطبيق هيشتغل ويحفظ على الجهاز بس (من غير مزامنة).
+     ═══════════════════════════════════════════════════════════════ -->
+<script>
+  window.QATRA_FIREBASE = {
+    apiKey: "AIzaSyDR6D64_xtF42hEj1OEc479R6Stk7eZHng",
+    authDomain: "qatra-9d61c.firebaseapp.com",
+    databaseURL: "https://qatra-9d61c-default-rtdb.firebaseio.com",
+    projectId: "qatra-9d61c",
+    storageBucket: "qatra-9d61c.firebasestorage.app",
+    messagingSenderId: "669885592461",
+    appId: "1:669885592461:web:f1366c223b67eaa51803c4",
+    measurementId: "G-Y7H02Y3YGR"
+  };
+</script>
+<!-- ═══════════════════ خلاص، مفيش حاجة تانية هنا ═══════════════════ -->
+</head>
+<body>
+<div id="boot" aria-hidden="true">
+  <svg class="boot-vessel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5.6 3.8h12.8l-1.25 6.6a5.35 5.35 0 0 1-5.15 4.2 5.35 5.35 0 0 1-5.15-4.2Z"/>
+    <path d="M12 14.6v4.4"/>
+    <path d="M8.5 19h7"/>
+    <path d="M5.6 3.8 4.9 2.4M18.4 3.8l.7-1.4" opacity=".55"/>
+  </svg>
+  <div class="boot-name">سَكينة</div>
+  <i class="boot-rule" aria-hidden="true"></i>
+</div>
+<div class="credit">
+  <span class="credit-main">برعاية سنتر سيجما التعليمي</span>
+  <i class="credit-rule" aria-hidden="true"></i>
+  <span class="credit-name">Yazeed Ahmed</span>
+</div>
+<div id="app" class="app">
+  <div class="boot">سَكينة…</div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
