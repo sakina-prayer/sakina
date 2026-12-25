@@ -891,6 +891,7 @@ function esc(text) {
 }
 
 const TAB_ICONS = {
+    kids: '<path d="M12 3.6l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8Z"/>',
     today: '<path d="M3 10.6 12 3.4l9 7.2"/><path d="M5.6 9.6V20h12.8V9.6"/><path d="M10 20v-4.6h4V20"/>',
     tasbih: '<circle cx="6.2" cy="15.2" r="1.9"/><circle cx="10.6" cy="12.4" r="1.9"/><circle cx="15" cy="9.6" r="1.9"/><circle cx="18.8" cy="6.6" r="1.9"/><path d="M4.4 18.8c2.2 1.6 4.6 1.8 7 .8"/>',
     adhkar: '<path d="M12 6.6C10.3 5.4 8 4.9 4.6 5.1v13c3.4-.2 5.6.3 7.4 1.5 1.8-1.2 4-1.7 7.4-1.5v-13C16 4.9 13.7 5.4 12 6.6Z"/><path d="M12 6.6v13"/>',
@@ -1508,6 +1509,7 @@ function recoveryView() {
 
 /* ---------- ٩ب) شبكة الأقسام (بدل شريط التابات) ---------- */
 const SECTIONS = [
+    { id: 'kids', name: 'تعلّم الصلاة', meta: 'وضوء وصلاة خطوة بخطوة، ونجوم', wide: true },
     { id: 'salah', name: 'أذكار بعد الصلاة', meta: 'تسبيح وآية الكرسي', wide: true },
     { id: 'tasbih', name: 'السبحة', meta: '٣٣ قطرة والوعاء' },
     { id: 'adhkar', name: 'الأذكار', meta: 'وردك اليومي' },
@@ -1548,7 +1550,9 @@ function sectionsGrid() {
     return '<div class="grid">' + items.map(function (item) {
         const extra = item.id === 'salah'
             ? '<span class="grid-prog"><span class="mini-bar"><i style="width:' + percent + '%"></i></span><span class="grid-prog-n">' + latn(prog.done) + '/' + latn(prog.total) + '</span></span>'
-            : '';
+            : item.id === 'kids'
+                ? '<span class="grid-prog"><span class="grid-prog-n">' + kidsStar() + latn(state.kids && state.kids.list ? kidsStars(kidsKid()) : 0) + '/' + latn(KIDS_TOTAL) + '</span></span>'
+                : '';
         return '<button class="grid-card' + (item.wide ? ' wide' : '') + '" data-act="tab" data-tab="' + item.id + '">'
             + '<span class="grid-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (TAB_ICONS[item.id] || '') + '</svg></span>'
             + '<span class="grid-name">' + item.name + '</span>'
@@ -3994,12 +3998,627 @@ function schedulePushSync() {
     }, 2500);
 }
 
+/* رسومات وضع تعليم الصلاة: SVG بسيط بنفس ألوان التطبيق (نبيتي وذهبي). */
+const KIDS_WATER = '#8fb9c9';
+const KIDS_INK = '#470d19';
+const KIDS_INK_2 = '#6a1626';
+const KIDS_GOLD = '#d3a94f';
+const KIDS_GOLD_LIGHT = '#f0d79a';
+const KIDS_CREAM = '#fff6e4';
+const KIDS_RING = '#eddfc2';
+
+/* قطرة ميّة */
+function kidsDrop(x, y, s) {
+    const k = s || 1;
+    return `<g transform="translate(${x} ${y}) scale(${k})">`
+        + `<path d="M0 -8.5C3.4 -3 5.6 0 5.6 2.8A5.6 5.6 0 1 1 -5.6 2.8C-5.6 0 -3.4 -3 0 -8.5Z" fill="${KIDS_WATER}"/>`
+        + `<path d="M-1.6 -1.2a3 3 0 0 0 0 4.2" stroke="#ffffff" stroke-opacity=".65" stroke-width="1.4" fill="none" stroke-linecap="round"/>`
+        + `</g>`;
+}
+
+/* راس الطفل: دايرة نبيتي + طاقية ذهبية */
+function kidsHead(cx, cy, r) {
+    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${KIDS_INK}"/>`
+        + `<path d="M${cx - r} ${cy}a${r} ${r} 0 0 1 ${r * 2} 0Z" fill="${KIDS_GOLD}"/>`;
+}
+
+/* الأرض اللي الواقف عليها */
+const KIDS_FLOOR = `<path d="M28 118h104" stroke="${KIDS_RING}" stroke-width="4" stroke-linecap="round"/>`;
+
+const KIDS_ART = {
+    /* ---------- الوضوء ---------- */
+    niyyah: `<circle cx="80" cy="80" r="48" fill="${KIDS_CREAM}" stroke="${KIDS_RING}" stroke-width="2"/>`
+        + `<path d="M80 112c-16-11-26-20-26-30a13 13 0 0 1 26-6 13 13 0 0 1 26 6c0 10-10 19-26 30Z" fill="${KIDS_INK}"/>`
+        + `<path d="M80 46l4.4 9 9.9 1.4-7.2 7 1.7 9.9L80 68.6 71.2 73.3l1.7-9.9-7.2-7 9.9-1.4Z" fill="${KIDS_GOLD}"/>`
+        + `<path d="M112 56l1.9 4.6 4.6 1.9-4.6 1.9-1.9 4.6-1.9-4.6-4.6-1.9 4.6-1.9Z" fill="${KIDS_GOLD_LIGHT}"/>`
+        + `<path d="M47 62l1.6 3.8 3.8 1.6-3.8 1.6L47 72.8l-1.6-3.8-3.8-1.6 3.8-1.6Z" fill="${KIDS_GOLD_LIGHT}"/>`,
+
+    hands: `<circle cx="80" cy="86" r="48" fill="${KIDS_CREAM}" stroke="${KIDS_RING}" stroke-width="2"/>`
+        + `<g fill="${KIDS_INK}">`
+        + `<rect x="40" y="84" width="32" height="28" rx="13"/>`
+        + `<rect x="43" y="64" width="7.4" height="24" rx="3.7"/>`
+        + `<rect x="52" y="60" width="7.4" height="28" rx="3.7"/>`
+        + `<rect x="61" y="63" width="7.4" height="25" rx="3.7"/>`
+        + `<rect x="70" y="70" width="6.4" height="18" rx="3.2"/>`
+        + `</g>`
+        + `<g fill="${KIDS_INK}" transform="translate(160,0) scale(-1,1)">`
+        + `<rect x="40" y="84" width="32" height="28" rx="13"/>`
+        + `<rect x="43" y="64" width="7.4" height="24" rx="3.7"/>`
+        + `<rect x="52" y="60" width="7.4" height="28" rx="3.7"/>`
+        + `<rect x="61" y="63" width="7.4" height="25" rx="3.7"/>`
+        + `<rect x="70" y="70" width="6.4" height="18" rx="3.2"/>`
+        + `</g>`
+        + kidsDrop(74, 44, 1.1) + kidsDrop(90, 50, 0.8) + kidsDrop(58, 50, 0.8),
+
+    mouth: `<circle cx="80" cy="84" r="46" fill="${KIDS_CREAM}" stroke="${KIDS_RING}" stroke-width="2"/>`
+        + kidsHead(80, 86, 34)
+        + `<circle cx="68" cy="90" r="3.8" fill="${KIDS_CREAM}"/>`
+        + `<circle cx="92" cy="90" r="3.8" fill="${KIDS_CREAM}"/>`
+        + `<ellipse cx="80" cy="107" rx="14" ry="9.5" fill="${KIDS_CREAM}"/>`
+        + `<ellipse cx="80" cy="107" rx="10" ry="6" fill="${KIDS_WATER}"/>`
+        + `<circle cx="74" cy="105" r="1.7" fill="#ffffff" fill-opacity=".8"/>`
+        + `<circle cx="84" cy="109" r="1.3" fill="#ffffff" fill-opacity=".8"/>`
+        + `<circle cx="112" cy="54" r="3.2" fill="${KIDS_WATER}"/>`
+        + kidsDrop(116, 34, 0.75),
+
+    nose: `<circle cx="80" cy="84" r="46" fill="${KIDS_CREAM}" stroke="${KIDS_RING}" stroke-width="2"/>`
+        + kidsHead(80, 86, 34)
+        + `<circle cx="66" cy="90" r="3.8" fill="${KIDS_CREAM}"/>`
+        + `<circle cx="94" cy="90" r="3.8" fill="${KIDS_CREAM}"/>`
+        + `<path d="M82 86v12q0 6 6 6h4" stroke="${KIDS_CREAM}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+        + `<circle cx="92" cy="106" r="3.4" fill="${KIDS_WATER}"/>`
+        + `<path d="M124 72q-9 5-13 12" stroke="${KIDS_WATER}" stroke-width="4" fill="none" stroke-linecap="round"/>`
+        + `<path d="M128 88q-8 4-11 9" stroke="${KIDS_WATER}" stroke-width="3.4" fill="none" stroke-linecap="round"/>`
+        + kidsDrop(126, 56, 0.7),
+
+    face: `<circle cx="80" cy="92" r="44" fill="${KIDS_CREAM}" stroke="${KIDS_RING}" stroke-width="2"/>`
+        + kidsHead(80, 96, 30)
+        + `<circle cx="70" cy="100" r="3.4" fill="${KIDS_CREAM}"/>`
+        + `<circle cx="90" cy="100" r="3.4" fill="${KIDS_CREAM}"/>`
+        + `<path d="M73 112q7 5 14 0" stroke="${KIDS_CREAM}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`
+        + `<g transform="translate(118 30) rotate(26)">`
+        + `<path d="M-7 -11v-5h14v5" stroke="${KIDS_GOLD}" stroke-width="3.6" fill="none" stroke-linecap="round"/>`
+        + `<path d="M-11 -11h22l-2.6 18a8.4 8.4 0 0 1-16.8 0Z" fill="${KIDS_GOLD}"/>`
+        + `<path d="M11 -4q9 3 9 12" stroke="${KIDS_GOLD}" stroke-width="3.6" fill="none" stroke-linecap="round"/>`
+        + `</g>`
+        + `<path d="M103 47q-11 7-17 20" stroke="${KIDS_WATER}" stroke-width="7" fill="none" stroke-linecap="round"/>`
+        + `<path d="M96 66q-3 4-4 7" stroke="${KIDS_WATER}" stroke-width="5" fill="none" stroke-linecap="round"/>`
+        + kidsDrop(58, 70, 0.62) + kidsDrop(50, 96, 0.5),
+    arms: `<circle cx="80" cy="84" r="48" fill="${KIDS_CREAM}" stroke="${KIDS_RING}" stroke-width="2"/>`
+        + `<path d="M64 40v34" stroke="${KIDS_INK}" stroke-width="19" stroke-linecap="round"/>`
+        + `<path d="M64 74q0 24 22 30" stroke="${KIDS_INK}" stroke-width="19" stroke-linecap="round" fill="none"/>`
+        + `<circle cx="66" cy="76" r="5" fill="${KIDS_GOLD}"/>`
+        + `<path d="M90 104q10 2 14-2" stroke="${KIDS_INK}" stroke-width="14" stroke-linecap="round"/>`
+        + `<path d="M104 44q-6 10-6 18" stroke="${KIDS_WATER}" stroke-width="5" stroke-linecap="round"/>`
+        + `<path d="M118 54q-5 8-5 14" stroke="${KIDS_WATER}" stroke-width="4.4" stroke-linecap="round"/>`
+        + kidsDrop(112, 84, 0.8),
+
+    head: `<circle cx="80" cy="88" r="48" fill="${KIDS_CREAM}" stroke="${KIDS_RING}" stroke-width="2"/>`
+        + kidsHead(80, 100, 28)
+        + `<circle cx="50" cy="100" r="7.4" fill="${KIDS_INK}"/><circle cx="50" cy="100" r="3" fill="${KIDS_GOLD}"/>`
+        + `<circle cx="110" cy="100" r="7.4" fill="${KIDS_INK}"/><circle cx="110" cy="100" r="3" fill="${KIDS_GOLD}"/>`
+        + `<g transform="rotate(-7 80 62)">`
+        + `<rect x="50" y="48" width="60" height="27" rx="13.5" fill="${KIDS_INK_2}"/>`
+        + `<path d="M64 48v-8M76 48v-9M88 48v-9M100 48v-8" stroke="${KIDS_INK_2}" stroke-width="6.4" stroke-linecap="round"/>`
+        + `</g>`
+        + `<path d="M22 74l-7 5 7 5" stroke="${KIDS_GOLD}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+        + `<path d="M138 74l7 5-7 5" stroke="${KIDS_GOLD}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+        + kidsDrop(64, 126, 0.6) + kidsDrop(100, 126, 0.6),
+
+    feet: `<circle cx="80" cy="84" r="48" fill="${KIDS_CREAM}" stroke="${KIDS_RING}" stroke-width="2"/>`
+        + `<g fill="${KIDS_INK}">`
+        + `<ellipse cx="62" cy="94" rx="11" ry="19"/>`
+        + `<circle cx="51" cy="66" r="3.6"/><circle cx="58" cy="60" r="4"/><circle cx="66" cy="59" r="3.6"/><circle cx="73" cy="63" r="3"/>`
+        + `</g>`
+        + `<g fill="${KIDS_INK}" transform="translate(160,0) scale(-1,1)">`
+        + `<ellipse cx="62" cy="94" rx="11" ry="19"/>`
+        + `<circle cx="51" cy="66" r="3.6"/><circle cx="58" cy="60" r="4"/><circle cx="66" cy="59" r="3.6"/><circle cx="73" cy="63" r="3"/>`
+        + `</g>`
+        + `<path d="M80 32q-4 10-4 16" stroke="${KIDS_WATER}" stroke-width="4.6" stroke-linecap="round"/>`
+        + kidsDrop(64, 34, 0.62) + kidsDrop(96, 34, 0.62),
+
+    dua: `<circle cx="80" cy="84" r="48" fill="${KIDS_CREAM}" stroke="${KIDS_RING}" stroke-width="2"/>`
+        + `<g fill="${KIDS_INK}"><rect x="50" y="62" width="7.4" height="18" rx="3.7"/><rect x="61" y="55" width="7.4" height="24" rx="3.7"/><rect x="72" y="52" width="7.4" height="27" rx="3.7"/><rect x="83" y="55" width="7.4" height="24" rx="3.7"/><rect x="94" y="62" width="7.4" height="18" rx="3.7"/></g>`
+        + `<path d="M44 98q0-32 36-32t36 32q-36 13-72 0Z" fill="${KIDS_INK}"/>`
+        + `<path d="M44 98q0-32 36-32t36 32" stroke="${KIDS_GOLD}" stroke-width="3" fill="none"/>`
+        + `<path d="M128 40l2 4.6 4.6 2-4.6 2-2 4.6-2-4.6-4.6-2 4.6-2Z" fill="${KIDS_GOLD}"/>`
+        + `<path d="M32 46l1.8 4.2 4.2 1.8-4.2 1.8-1.8 4.2-1.8-4.2-4.2-1.8 4.2-1.8Z" fill="${KIDS_GOLD_LIGHT}"/>`,
+
+    /* ---------- الصلاة ---------- */
+    stand: KIDS_FLOOR
+        + kidsHead(80, 40, 12)
+        + `<path d="M80 52v36" stroke="${KIDS_INK}" stroke-width="13" stroke-linecap="round"/>`
+        + `<path d="M80 62l-11 22M80 62l11 22" stroke="${KIDS_INK}" stroke-width="8" stroke-linecap="round"/>`
+        + `<path d="M80 88l-9 26M80 88l9 26" stroke="${KIDS_INK}" stroke-width="9" stroke-linecap="round"/>`,
+
+    takbir: KIDS_FLOOR
+        + kidsHead(80, 40, 12)
+        + `<path d="M80 52v34" stroke="${KIDS_INK}" stroke-width="13" stroke-linecap="round"/>`
+        + `<path d="M80 62l-16-6-4-14M80 62l16-6 4-14" stroke="${KIDS_INK}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`
+        + `<circle cx="60" cy="42" r="4.8" fill="${KIDS_INK}"/><circle cx="100" cy="42" r="4.8" fill="${KIDS_INK}"/>`
+        + `<path d="M80 86l-9 26M80 86l9 26" stroke="${KIDS_INK}" stroke-width="9" stroke-linecap="round"/>`
+        + `<path d="M116 44q-4 10-4 16" stroke="${KIDS_GOLD_LIGHT}" stroke-width="4" stroke-linecap="round"/>`,
+
+    qiyam: KIDS_FLOOR
+        + kidsHead(80, 40, 12)
+        + `<path d="M80 52v36" stroke="${KIDS_INK}" stroke-width="13" stroke-linecap="round"/>`
+        + `<path d="M80 60l-10 18M80 60l10 18" stroke="${KIDS_INK}" stroke-width="8" stroke-linecap="round"/>`
+        + `<path d="M72 80h16" stroke="${KIDS_INK}" stroke-width="10" stroke-linecap="round"/>`
+        + `<path d="M80 88l-9 26M80 88l9 26" stroke="${KIDS_INK}" stroke-width="9" stroke-linecap="round"/>`
+        + `<path d="M112 62l2 4.4 4.4 2-4.4 2-2 4.4-2-4.4-4.4-2 4.4-2Z" fill="${KIDS_GOLD_LIGHT}"/>`,
+
+    ruku: KIDS_FLOOR
+        + kidsHead(112, 66, 11)
+        + `<path d="M56 86l48-18" stroke="${KIDS_INK}" stroke-width="14" stroke-linecap="round"/>`
+        + `<path d="M104 70l-14 18" stroke="${KIDS_INK}" stroke-width="8" stroke-linecap="round"/>`
+        + `<path d="M56 86v30" stroke="${KIDS_INK}" stroke-width="10" stroke-linecap="round"/>`
+        + `<circle cx="64" cy="106" r="4.4" fill="${KIDS_INK}"/>`
+        + `<circle cx="76" cy="102" r="4.4" fill="${KIDS_INK}"/>`,
+
+    rise: KIDS_FLOOR
+        + kidsHead(80, 44, 12)
+        + `<path d="M80 56v32" stroke="${KIDS_INK}" stroke-width="13" stroke-linecap="round"/>`
+        + `<path d="M80 64l-10 20M80 64l10 20" stroke="${KIDS_INK}" stroke-width="8" stroke-linecap="round"/>`
+        + `<path d="M80 88l-9 26M80 88l9 26" stroke="${KIDS_INK}" stroke-width="9" stroke-linecap="round"/>`
+        + `<path d="M116 92V60m0 0l-6 8m6-8l6 8" stroke="${KIDS_GOLD}" stroke-width="4.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+
+    sujud: KIDS_FLOOR
+        + kidsHead(104, 98, 11)
+        + `<path d="M56 88l44 10" stroke="${KIDS_INK}" stroke-width="14" stroke-linecap="round"/>`
+        + `<path d="M56 88v24" stroke="${KIDS_INK}" stroke-width="10" stroke-linecap="round"/>`
+        + `<path d="M74 96l12 16" stroke="${KIDS_INK}" stroke-width="8" stroke-linecap="round"/>`
+        + `<path d="M86 112h18" stroke="${KIDS_INK}" stroke-width="8" stroke-linecap="round"/>`
+        + `<path d="M40 116h6M50 116h6" stroke="${KIDS_GOLD}" stroke-width="3" stroke-linecap="round"/>`,
+
+    sit: KIDS_FLOOR
+        + kidsHead(72, 52, 12)
+        + `<path d="M72 64v26" stroke="${KIDS_INK}" stroke-width="13" stroke-linecap="round"/>`
+        + `<path d="M72 74l-12 16" stroke="${KIDS_INK}" stroke-width="8" stroke-linecap="round"/>`
+        + `<path d="M72 90l26 12" stroke="${KIDS_INK}" stroke-width="12" stroke-linecap="round"/>`
+        + `<path d="M98 102l-12 8" stroke="${KIDS_INK}" stroke-width="8" stroke-linecap="round"/>`
+        + `<path d="M72 90l-8 20" stroke="${KIDS_INK}" stroke-width="12" stroke-linecap="round"/>`,
+
+    sujud2: KIDS_FLOOR
+        + kidsHead(104, 98, 11)
+        + `<path d="M56 88l44 10" stroke="${KIDS_INK}" stroke-width="14" stroke-linecap="round"/>`
+        + `<path d="M56 88v24" stroke="${KIDS_INK}" stroke-width="10" stroke-linecap="round"/>`
+        + `<path d="M74 96l12 16" stroke="${KIDS_INK}" stroke-width="8" stroke-linecap="round"/>`
+        + `<path d="M86 112h18" stroke="${KIDS_INK}" stroke-width="8" stroke-linecap="round"/>`
+        + `<circle cx="128" cy="36" r="15" fill="${KIDS_GOLD}"/>`
+        + `<text x="128" y="42" text-anchor="middle" font-size="17" font-weight="700" fill="${KIDS_INK}">٢</text>`,
+
+    tashahhud: KIDS_FLOOR
+        + kidsHead(72, 52, 12)
+        + `<path d="M72 64v26" stroke="${KIDS_INK}" stroke-width="13" stroke-linecap="round"/>`
+        + `<path d="M72 74l-12 16" stroke="${KIDS_INK}" stroke-width="8" stroke-linecap="round"/>`
+        + `<path d="M72 74l12 14" stroke="${KIDS_INK}" stroke-width="8" stroke-linecap="round"/>`
+        + `<path d="M84 88v-14" stroke="${KIDS_INK}" stroke-width="7" stroke-linecap="round"/>`
+        + `<circle cx="84" cy="70" r="4.6" fill="${KIDS_GOLD}"/>`
+        + `<path d="M72 90l26 12" stroke="${KIDS_INK}" stroke-width="12" stroke-linecap="round"/>`
+        + `<path d="M98 102l-12 8" stroke="${KIDS_INK}" stroke-width="8" stroke-linecap="round"/>`,
+
+    tasleem: KIDS_FLOOR
+        + kidsHead(80, 54, 12)
+        + `<path d="M80 66v24" stroke="${KIDS_INK}" stroke-width="13" stroke-linecap="round"/>`
+        + `<path d="M80 74l-11 16M80 74l11 16" stroke="${KIDS_INK}" stroke-width="8" stroke-linecap="round"/>`
+        + `<path d="M80 90l26 12" stroke="${KIDS_INK}" stroke-width="12" stroke-linecap="round"/>`
+        + `<path d="M106 102l-12 8" stroke="${KIDS_INK}" stroke-width="8" stroke-linecap="round"/>`
+        + `<path d="M112 60q9 0 13 6" stroke="${KIDS_GOLD}" stroke-width="3.4" fill="none" stroke-linecap="round"/>`
+        + `<path d="M116 76q6 0 9 4" stroke="${KIDS_GOLD_LIGHT}" stroke-width="3" fill="none" stroke-linecap="round"/>`
+};
+
+
+const KIDS_WUDU = [
+    { id: 'w1', art: 'niyyah', title: 'النية والتسمية',
+      text: 'قبل ما تبدأ، نوّي في قلبك إنك بتتوضأ لله. وقول: بسم الله.',
+      tip: 'النية مكانها القلب، مش بالصوت.' },
+    { id: 'w2', art: 'hands', title: 'اغسل كفّيك',
+      text: 'اغسل إيديك الاتنين ٣ مرات قبل ما تحطهم في الميّة.',
+      tip: 'ابدأ باليمين.' },
+    { id: 'w3', art: 'mouth', title: 'المضمضة',
+      text: 'خد ميّة في بقك، حرّكها ٣ مرات، وبعدين ارميها.' },
+    { id: 'w4', art: 'nose', title: 'الاستنشاق',
+      text: 'اسحب ميّة في مناخيرك براحة ٣ مرات، وبعدين نضّفها.',
+      tip: 'من غير مبالغة عشان ماتوجعكش.' },
+    { id: 'w5', art: 'face', title: 'اغسل وشك',
+      text: 'اغسل وشك كله ٣ مرات: من أول الشعر لحد تحت الدقن، ومن الودن للودن.' },
+    { id: 'w6', art: 'arms', title: 'اغسل إيديك للكوع',
+      text: 'اغسل إيدك اليمين مع الكوع ٣ مرات، وبعدها الشمال ٣ مرات.' },
+    { id: 'w7', art: 'head', title: 'امسح راسك وودانك',
+      text: 'امسح راسك كله بإيديك المبلولة مرة واحدة، وبعدها امسح ودانك من جوه.' },
+    { id: 'w8', art: 'feet', title: 'اغسل رجليك للكعب',
+      text: 'اغسل رجلك اليمين مع الكعب ٣ مرات، وبعدها الشمال.',
+      tip: 'خلّي الميّة تدخل بين صوابعك.' },
+    { id: 'w9', art: 'dua', title: 'الدعاء بعد الوضوء',
+      text: 'أشهد أن لا إله إلا الله وحده لا شريك له، وأشهد أن محمدًا عبده ورسوله. اللهم اجعلني من التوابين واجعلني من المتطهرين.',
+      ref: 'رواه مسلم ٢٣٤' }
+];
+
+const KIDS_SALAH = [
+    { id: 's1', art: 'stand', title: 'استعد للصلاة',
+      text: 'اتأكد إنك متوضّي، واستقبل القبلة، واقف عدل، ونوّي في قلبك إنك هتصلي.',
+      tip: 'النية في القلب، مش بالصوت.' },
+    { id: 's2', art: 'takbir', title: 'تكبيرة الإحرام',
+      text: 'ارفع إيديك لحد كتفيك وقول:', dhikr: 'الله أكبر' },
+    { id: 's3', art: 'qiyam', title: 'اقرأ الفاتحة',
+      text: 'حط إيدك اليمين على الشمال، واقرأ سورة الفاتحة، وبعدها سورة قصيرة.',
+      tip: 'السورة القصيرة في أول ركعتين بس.' },
+    { id: 's4', art: 'ruku', title: 'اركع',
+      text: 'اركع وحط إيديك على ركبك، وخلّي ضهرك مستقيم، وقول ٣ مرات:', dhikr: 'سبحان ربي العظيم' },
+    { id: 's5', art: 'rise', title: 'ارفع من الركوع',
+      text: 'ارفع واقف تاني وقول:', dhikr: 'سمع الله لمن حمده، ربنا ولك الحمد' },
+    { id: 's6', art: 'sujud', title: 'اسجد',
+      text: 'اسجد على الجبهة والأنف والكفين والركبتين وأطراف القدمين، وقول ٣ مرات:', dhikr: 'سبحان ربي الأعلى' },
+    { id: 's7', art: 'sit', title: 'اقعد بين السجدتين',
+      text: 'اقعد شوية وقول:', dhikr: 'رب اغفر لي' },
+    { id: 's8', art: 'sujud2', title: 'السجدة التانية',
+      text: 'اسجد تاني زي الأول، وبعدها تقوم للركعة اللي بعدها.' },
+    { id: 's9', art: 'tashahhud', title: 'التشهد',
+      text: 'في آخر الصلاة اقعد واقرأ التحيات، وصلّي على النبي ﷺ.',
+      dhikr: 'التحيات لله والصلوات والطيبات، السلام عليك أيها النبي ورحمة الله وبركاته، السلام علينا وعلى عباد الله الصالحين، أشهد أن لا إله إلا الله وأشهد أن محمدًا عبده ورسوله.',
+      ref: 'رواه مسلم ٤٠٢' },
+    { id: 's10', art: 'tasleem', title: 'التسليم',
+      text: 'لفّ راسك يمين وقول: السلام عليكم ورحمة الله، وبعدها شمال. كده الصلاة خلصت.',
+      dhikr: 'السلام عليكم ورحمة الله' }
+];
+
+const KIDS_RAKAAT = [
+    { name: 'الفجر', count: '٢' },
+    { name: 'الظهر', count: '٤' },
+    { name: 'العصر', count: '٤' },
+    { name: 'المغرب', count: '٣' },
+    { name: 'العشاء', count: '٤' }
+];
+
+
+/* ---------- ٢٠) وضع تعليم الصلاة للعيال ----------
+   خطوات الوضوء والصلاة بالرسومات، ونجمة على كل خطوة، والتقدم محفوظ لكل ولد
+   عشان يرجع يكمّل من حيث وقف. الحالة كلها جوه state.kids فبتتزامن مع باقي التطبيق. */
+let kidsTrack = '';        /* '' = شاشة العيال، 'wudu' أو 'salah' = جوه الخطوات */
+let kidsStep = 0;          /* رقم الخطوة المفتوحة */
+let kidsNaming = false;    /* بيكتب اسم الولد */
+let kidsConfirm = false;   /* بيتأكد إنه عايز يمسح التقدم */
+let kidsCelebrate = '';    /* الخطوة اللي لسه واخدة نجمة */
+
+const KIDS_TOTAL = KIDS_WUDU.length + KIDS_SALAH.length;
+
+function kidsSvg(key, cls) {
+    return '<svg class="kids-svg' + (cls ? ' ' + cls : '') + '" viewBox="0 0 160 160" aria-hidden="true">'
+        + (KIDS_ART[key] || '') + '</svg>';
+}
+
+function kidsBlankKid(name) {
+    return { id: 'kid-' + Date.now().toString(36) + Math.floor(Math.random() * 900 + 100), name: name || '', wudu: {}, salah: {} };
+}
+
+function kidsStore() {
+    if (!state.kids || !Array.isArray(state.kids.list) || !state.kids.list.length) {
+        const first = kidsBlankKid('');
+        state.kids = { list: [first], active: first.id };
+    }
+    const store = state.kids;
+    store.list.forEach(function (kid) {
+        kid.wudu = kid.wudu || {};
+        kid.salah = kid.salah || {};
+    });
+    if (!store.list.some(function (kid) { return kid.id === store.active; })) store.active = store.list[0].id;
+    return store;
+}
+
+function kidsKid() {
+    const store = kidsStore();
+    return store.list.find(function (kid) { return kid.id === store.active; }) || store.list[0];
+}
+
+function kidsStars(kid) {
+    return Object.keys(kid.wudu || {}).length + Object.keys(kid.salah || {}).length;
+}
+
+function kidsList(track) {
+    return track === 'wudu' ? KIDS_WUDU : KIDS_SALAH;
+}
+
+function kidsLabel(track) {
+    return track === 'wudu' ? 'الوضوء' : 'الصلاة';
+}
+
+function kidsDone(kid, track) {
+    return kid[track] || {};
+}
+
+function kidsDoneCount(kid, track) {
+    const done = kidsDone(kid, track);
+    return kidsList(track).filter(function (step) { return done[step.id]; }).length;
+}
+
+/* أول خطوة لسه ماتعملتش — دي اللي بنرجع لها لما يفتح تاني */
+function kidsResume(kid, track) {
+    const list = kidsList(track);
+    const done = kidsDone(kid, track);
+    for (let i = 0; i < list.length; i++) if (!done[list[i].id]) return i;
+    return list.length;
+}
+
+/* نجمة مرسومة، مش إيموجي: بتطلع نفس الشكل على كل جهاز */
+function kidsStar(cls) {
+    return '<svg class="kids-star' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true">'
+        + '<path d="M12 2.4l2.9 6 6.6.9-4.8 4.7 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.3l6.6-.9Z" fill="currentColor"/></svg>';
+}
+
+function kidsStarRow(stars) {
+    let out = '<div class="kids-stars" aria-hidden="true">';
+    for (let i = 0; i < KIDS_TOTAL; i++) out += '<span class="kids-st' + (i < stars ? ' on' : '') + '">' + kidsStar() + '</span>';
+    return out + '</div>';
+}
+
+function kidsTrackCard(kid, track) {
+    const list = kidsList(track);
+    const doneCount = kidsDoneCount(kid, track);
+    const complete = doneCount === list.length;
+    const percent = Math.round((doneCount / list.length) * 100);
+    const at = kidsResume(kid, track);
+    const label = complete ? 'راجع الخطوات ✓'
+        : doneCount ? 'كمّل من خطوة ' + latn(at + 1)
+            : 'يلا نبدأ';
+    return '<section class="card kids-track' + (complete ? ' is-done' : '') + '">'
+        + '<div class="kids-track-top">'
+        + '<span class="kids-thumb">' + kidsSvg(list[0].art) + '</span>'
+        + '<div class="kids-track-info">'
+        + '<h2>' + kidsLabel(track) + '</h2>'
+        + '<span class="kids-meta">خلصت ' + latn(doneCount) + ' من ' + latn(list.length) + ' خطوات</span>'
+        + '<div class="bar"><i style="width:' + percent + '%"></i></div>'
+        + '</div></div>'
+        + '<button class="btn ' + (complete ? 'ghost' : 'gold') + ' wide" data-act="kids-open" data-track="' + track + '">' + label + '</button>'
+        + '</section>';
+}
+
+function kidsView() {
+    const store = kidsStore();
+    const kid = kidsKid();
+    const stars = kidsStars(kid);
+    const percent = Math.round((stars / KIDS_TOTAL) * 100);
+    const name = kid.name || 'ولد ' + latn(store.list.indexOf(kid) + 1);
+    const who = store.list.map(function (item, index) {
+        return '<button class="chip kids-chip' + (item.id === kid.id ? ' on' : '') + '" data-act="kids-pick" data-id="' + item.id + '">'
+            + esc(item.name || 'ولد ' + latn(index + 1)) + '</button>';
+    }).join('') + '<button class="chip kids-chip kids-add" data-act="kids-add">+ ولد جديد</button>';
+    const naming = kidsNaming
+        ? '<div class="kids-name-row"><input id="kids-name" class="kids-input" type="text" maxlength="14" placeholder="اسمه إيه؟" value="' + esc(kid.name) + '" autocomplete="off" enterkeyhint="done">'
+        + '<button class="btn gold small" data-act="kids-name-save">تمام</button></div>'
+        : '<div class="kids-name-row"><span class="kids-who-line">بيلعب دلوقتي: <b>' + esc(name) + '</b></span>'
+        + '<button class="btn ghost small" data-act="kids-rename">غيّر الاسم</button></div>';
+    const line = stars === 0
+        ? 'أول نجمة على أول خطوة. يلا نبدأ!'
+        : stars >= KIDS_TOTAL
+            ? 'جمعت كل النجوم يا ' + name + '!'
+            : 'شغل حلو يا ' + name + '، فاضل ' + latn(KIDS_TOTAL - stars) + ' نجمة.';
+    const reset = kidsConfirm
+        ? '<div class="kids-name-row"><span class="kids-who-line">هتمسح نجوم ' + esc(name) + ' كلها؟</span>'
+        + '<button class="btn gold small" data-act="kids-reset-yes">امسح</button>'
+        + '<button class="btn ghost small" data-act="kids-reset-no">لأ</button></div>'
+        : '<button class="btn ghost small" data-act="kids-reset">امسح التقدم وابدأ من الأول</button>';
+    return '<div class="head"><h1>تعلّم الصلاة</h1><span class="sub">وضوء وصلاة خطوة خطوة، ونجمة على كل خطوة.</span></div>'
+        + '<section class="card kids-hero">'
+        + '<div class="kids-hero-num">' + latn(stars) + '<span>من ' + latn(KIDS_TOTAL) + '</span></div>'
+        + kidsStarRow(stars)
+        + '<p class="kids-hero-line">' + esc(line) + '</p>'
+        + '<div class="bar kids-bar"><i style="width:' + percent + '%"></i></div>'
+        + '</section>'
+        + '<section class="card kids-who">'
+        + '<div class="card-head"><span class="label">مين بيلعب؟</span></div>'
+        + '<div class="chips">' + who + '</div>'
+        + naming
+        + '</section>'
+        + kidsTrackCard(kid, 'wudu')
+        + kidsTrackCard(kid, 'salah')
+        + '<section class="card kids-rak">'
+        + '<div class="card-head"><span class="label">كل صلاة كام ركعة؟</span></div>'
+        + '<div class="kids-rak-row">' + KIDS_RAKAAT.map(function (item) {
+            return '<span class="kids-rak-item"><b>' + item.count + '</b>' + item.name + '</span>';
+        }).join('') + '</div>'
+        + '</section>'
+        + '<section class="card tight kids-parent">'
+        + '<div class="card-head"><span class="label">للماما وبابا</span></div>'
+        + '<p class="muted">النجوم والتقدم بيتحفظوا على الجهاز، والولد بيرجع يكمّل من أول خطوة ماخلصهاش.</p>'
+        + reset
+        + '</section>';
+}
+
+function kidsStepView() {
+    const kid = kidsKid();
+    const list = kidsList(kidsTrack);
+    if (kidsStep >= list.length) return kidsWinView(kid, list);
+    if (kidsStep < 0) kidsStep = 0;
+    const step = list[kidsStep];
+    const done = kidsDone(kid, kidsTrack);
+    const got = !!done[step.id];
+    const dots = list.map(function (item, index) {
+        return '<span class="kids-dot' + (done[item.id] ? ' on' : '') + (index === kidsStep ? ' now' : '') + '"></span>';
+    }).join('');
+    const dhikr = step.dhikr ? '<div class="kids-dhikr">' + esc(step.dhikr) + '</div>' : '';
+    const tip = step.tip ? '<p class="kids-tip"><b>نصيحة:</b> ' + esc(step.tip) + '</p>' : '';
+    const ref = step.ref ? '<span class="tip-ref">' + esc(step.ref) + '</span>' : '';
+    const pop = kidsCelebrate === step.id ? '<span class="kids-pop" dir="ltr">+1' + kidsStar() + '</span>' : '';
+    const next = kidsStep < list.length - 1;
+    const mainBtn = got
+        ? (next
+            ? '<button class="btn gold wide" data-act="kids-next">اللي بعدها ›</button>'
+            : '<button class="btn gold wide" data-act="kids-next">شوف النتيجة' + kidsStar() + '</button>')
+        : '<button class="btn gold wide" data-act="kids-done">خلصت الخطوة' + kidsStar() + '</button>';
+    return '<div class="head"><h1>' + kidsLabel(kidsTrack) + '</h1><span class="sub">خطوة ' + latn(kidsStep + 1) + ' من ' + latn(list.length) + '</span></div>'
+        + '<div class="kids-dots-row"><div class="kids-dots">' + dots + '</div>'
+        + '<span class="kids-count">' + kidsStar() + latn(kidsDoneCount(kid, kidsTrack)) + '</span></div>'
+        + '<section class="card kids-step">'
+        + '<div class="kids-art">' + pop + kidsSvg(step.art) + '</div>'
+        + '<h2>' + esc(step.title) + '</h2>'
+        + '<p class="kids-text">' + esc(step.text) + '</p>'
+        + dhikr
+        + tip
+        + ref
+        + '<div class="chips kids-nav">'
+        + (kidsStep > 0 ? '<button class="btn ghost small" data-act="kids-prev">السابق</button>' : '')
+        + (got ? '<span class="kids-got">الخطوة دي خلصت' + kidsStar() + '</span>' : '')
+        + '</div>'
+        + mainBtn
+        + '</section>';
+}
+
+function kidsWinView(kid, list) {
+    const name = kid.name || 'ولد ' + latn(kidsStore().list.indexOf(kid) + 1);
+    const stars = kidsStars(kid);
+    const track = kidsTrack;
+    const all = stars >= KIDS_TOTAL;
+    const nextTrack = track === 'wudu' ? '<button class="btn gold wide" data-act="kids-open" data-track="salah">يلا نصلي ›</button>' : '';
+    return '<section class="card kids-win">'
+        + '<div class="kids-win-badge">' + kidsStar() + '</div>'
+        + '<h2>مبروك يا ' + esc(name) + '!</h2>'
+        + '<p>' + (all ? 'خلصت الوضوء والصلاة، وجمعت كل النجوم.' : 'خلصت خطوات ' + kidsLabel(track) + ' كلها، وخدت ' + latn(list.length) + ' نجوم.') + '</p>'
+        + kidsStarRow(stars)
+        + '<span class="kids-meta">' + latn(stars) + ' من ' + latn(KIDS_TOTAL) + ' نجمة</span>'
+        + nextTrack
+        + '<button class="btn ghost wide" data-act="kids-review">راجع من الأول</button>'
+        + '</section>';
+}
+
+function kidsSaveName() {
+    const field = document.getElementById('kids-name');
+    if (!field) return;
+    kidsKid().name = String(field.value || '').trim().slice(0, 14);
+    kidsNaming = false;
+    persist();
+    render();
+}
+
+/* زرار «تم» في كيبورد الموبايل يحفظ الاسم برضه */
+document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Enter') return;
+    const field = event.target;
+    if (!field || field.id !== 'kids-name') return;
+    event.preventDefault();
+    kidsSaveName();
+});
+
+function kidsAction(el, act) {
+    const kid = kidsKid();
+    if (act === 'kids-open') {
+        kidsTrack = el.getAttribute('data-track') === 'salah' ? 'salah' : 'wudu';
+        kidsStep = kidsResume(kid, kidsTrack);
+        kidsCelebrate = '';
+        kidsNaming = false;
+        kidsConfirm = false;
+        render();
+        window.scrollTo(0, 0);
+        return;
+    }
+    if (act === 'kids-home') {
+        kidsTrack = '';
+        kidsStep = 0;
+        kidsCelebrate = '';
+        flash = '';
+        render();
+        window.scrollTo(0, 0);
+        return;
+    }
+    if (act === 'kids-done') {
+        const list = kidsList(kidsTrack);
+        const step = list[kidsStep];
+        if (!step) return;
+        kid[kidsTrack] = kid[kidsTrack] || {};
+        if (!kid[kidsTrack][step.id]) {
+            kid[kidsTrack][step.id] = Date.now();
+            kidsCelebrate = step.id;
+            state = Object.assign({}, state);
+            persist();
+        }
+        render();
+        return;
+    }
+    if (act === 'kids-next') {
+        kidsStep += 1;
+        kidsCelebrate = '';
+        render();
+        window.scrollTo(0, 0);
+        return;
+    }
+    if (act === 'kids-prev') {
+        kidsStep = Math.max(0, kidsStep - 1);
+        kidsCelebrate = '';
+        render();
+        return;
+    }
+    if (act === 'kids-review') {
+        kidsStep = 0;
+        kidsCelebrate = '';
+        render();
+        window.scrollTo(0, 0);
+        return;
+    }
+    if (act === 'kids-pick') {
+        const id = el.getAttribute('data-id');
+        kidsStore().active = id;
+        kidsNaming = false;
+        kidsConfirm = false;
+        persist();
+        render();
+        return;
+    }
+    if (act === 'kids-add') {
+        const store = kidsStore();
+        if (store.list.length >= 6) { flash = '٦ أولاد كفاية للجهاز الواحد.'; render(); return; }
+        const fresh = kidsBlankKid('');
+        store.list.push(fresh);
+        store.active = fresh.id;
+        kidsNaming = true;
+        kidsConfirm = false;
+        persist();
+        render();
+        setTimeout(function () {
+            const field = document.getElementById('kids-name');
+            if (field) field.focus();
+        }, 60);
+        return;
+    }
+    if (act === 'kids-rename') {
+        kidsNaming = true;
+        render();
+        setTimeout(function () {
+            const field = document.getElementById('kids-name');
+            if (field) { field.focus(); field.select(); }
+        }, 60);
+        return;
+    }
+    if (act === 'kids-name-save') {
+        kidsSaveName();
+        return;
+    }
+    if (act === 'kids-reset') {
+        kidsConfirm = true;
+        render();
+        return;
+    }
+    if (act === 'kids-reset-no') {
+        kidsConfirm = false;
+        render();
+        return;
+    }
+    if (act === 'kids-reset-yes') {
+        kid.wudu = {};
+        kid.salah = {};
+        kidsConfirm = false;
+        kidsStep = 0;
+        kidsCelebrate = '';
+        persist();
+        render();
+        return;
+    }
+}
+
 /* ---------- ١٤) الرسم ---------- */
 const appEl = document.getElementById('app');
 let tab = 'today';
 try {
     const requestedTab = new URLSearchParams(location.search).get('tab');
-    if (requestedTab && ['today', 'salah', 'tasbih', 'adhkar', 'tips', 'quran', 'qibla', 'calendar', 'khatma', 'profile', 'owner'].indexOf(requestedTab) >= 0) tab = requestedTab;
+    if (requestedTab && ['today', 'kids', 'salah', 'tasbih', 'adhkar', 'tips', 'quran', 'qibla', 'calendar', 'khatma', 'profile', 'owner'].indexOf(requestedTab) >= 0) tab = requestedTab;
 } catch (e) {}
 try {
     if (String(location.hash || '').toLowerCase() === '#admin') {
@@ -4024,6 +4643,7 @@ let flash = '';
 function render() {
     if (!appEl) return;
     ensureDay();
+    if (tab !== 'kids') { kidsTrack = ''; kidsCelebrate = ''; }
     if (state.user) checkAdmin();
     if (tab === 'owner' && !adminPinOk && !adminUnlocked && !adminPending && !supervisorMode && !gateOpen) { tab = 'today'; clearAdminHash(); }
     if (tab !== 'owner' && (adminPinOk || adminPin || adminPinErr || supervisorMode || gateOpen)) {
@@ -4059,6 +4679,7 @@ if (tab === 'owner' && (adminPinOk || adminUnlocked) && schedState.state === 'id
         return;
     }
     const body = !state.user ? signupView()
+        : tab === 'kids' ? (kidsTrack ? kidsStepView() : kidsView())
         : tab === 'tasbih' ? tasbihView()
             : tab === 'adhkar' ? adhkarView()
                 : tab === 'salah' ? salahView()
@@ -4073,8 +4694,9 @@ if (tab === 'owner' && (adminPinOk || adminUnlocked) && schedState.state === 'id
                             : tab === 'profile' ? profileView()
                                 : (tab === 'owner' && (adminUnlocked || supervisorMode || gateOpen || adminPinOk)) ? (isAdmin() ? ownerView() : adminPinView())
                                     : todayView();
+    const kidsInner = tab === 'kids' && kidsTrack;
     const back = state.user && tab !== 'today'
-        ? '<div class="sheet-bar"><button class="back" data-act="home">‹ كل الأقسام</button></div>'
+        ? '<div class="sheet-bar"><button class="back" data-act="' + (kidsInner ? 'kids-home' : 'home') + '">‹ ' + (kidsInner ? 'تعلّم الصلاة' : 'كل الأقسام') + '</button></div>'
         : '';
     const bottomNav = (state.user && tab !== 'owner') ? navBar() : '';
     appEl.innerHTML = (flash ? '<div class="note">' + esc(flash) + '</div>' : '') + back + body + bottomNav;
@@ -4187,6 +4809,11 @@ document.addEventListener('click', function (event) {
     if (!el) return;
     const act = el.getAttribute('data-act');
     const today = dateKey(new Date());
+
+    if (act.indexOf('kids-') === 0) {
+        kidsAction(el, act);
+        return;
+    }
 
     if (act === 'signup') {
         handleSignup();
@@ -4931,6 +5558,7 @@ window.addEventListener('popstate', function (event) {
     if (next === 'owner' && !canAdmin()) next = 'today';
 
     tab = next;
+    if (next !== 'kids') { kidsTrack = ''; kidsCelebrate = ''; }
     if (next === 'today') { adhkarSet = 'list'; tipsAll = false; }
     flash = '';
     render();

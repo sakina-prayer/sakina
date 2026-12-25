@@ -2100,3 +2100,227 @@ body {
     font-weight: 600;
     color: #8a7460;
 }
+
+/* ---------- وضع تعليم الصلاة للعيال ---------- */
+.kids-hero {
+    text-align: center;
+    gap: 8px;
+    background: linear-gradient(180deg, #fffaf0 0%, #ffffff 70%);
+}
+.kids-hero-num {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.05;
+    color: var(--gold-deep);
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 6px;
+}
+.kids-hero-num span {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-2);
+}
+.kids-stars {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    justify-content: center;
+    direction: ltr;
+}
+.kids-st {
+    font-size: 15px;
+    line-height: 1;
+    color: rgba(36, 26, 23, 0.13);
+}
+.kids-st.on { color: var(--gold); }
+.kids-hero-line {
+    font-size: 13.5px;
+    color: var(--ink);
+    margin: 0;
+}
+.kids-bar { margin-top: 2px; }
+
+.kids-who .card-head { margin-bottom: 4px; }
+.kids-chip { font-size: 13px; padding: 7px 13px; }
+.kids-chip.on {
+    background: var(--burgundy);
+    border-color: var(--burgundy);
+    color: #f6e3ba;
+}
+.kids-add { border-style: dashed; color: var(--gold-deep); }
+.kids-name-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.kids-who-line { font-size: 13px; color: var(--ink-2); flex: 1 1 auto; }
+.kids-who-line b { color: var(--ink); }
+.kids-input {
+    flex: 1 1 120px;
+    min-width: 0;
+    font: inherit;
+    font-size: 14.5px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(36, 26, 23, 0.16);
+    background: #fff;
+    color: var(--ink);
+}
+.kids-input:focus { outline: 2px solid rgba(211, 169, 79, 0.5); outline-offset: 1px; }
+
+.kids-track .kids-track-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.kids-thumb {
+    width: 62px;
+    height: 62px;
+    flex: 0 0 auto;
+    border-radius: 18px;
+    background: #fff8ea;
+    border: 1px solid #f0e3c8;
+    display: grid;
+    place-items: center;
+    padding: 4px;
+}
+.kids-thumb .kids-svg { width: 54px; height: 54px; }
+.kids-track-info { flex: 1 1 auto; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.kids-track-info h2 { font-size: 18px; margin: 0; }
+.kids-meta { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+.kids-track.is-done .kids-thumb { background: #fdf6e3; border-color: #e9d9b6; }
+
+.kids-rak-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+.kids-rak-item {
+    flex: 1 1 0;
+    min-width: 52px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 11.5px;
+    color: var(--ink-2);
+    background: #fbf7ef;
+    border: 1px solid #f0e6d4;
+    border-radius: 12px;
+    padding: 7px 2px;
+}
+.kids-rak-item b { font-size: 17px; color: var(--gold-deep); }
+.kids-parent .kids-name-row { margin-top: 2px; }
+
+.kids-dots {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 0 4px;
+}
+.kids-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(36, 26, 23, 0.13);
+}
+.kids-dot.on { background: var(--gold); }
+.kids-dot.now { box-shadow: 0 0 0 3px rgba(211, 169, 79, 0.28); }
+
+.kids-step { gap: 8px; }
+.kids-art {
+    position: relative;
+    background: linear-gradient(180deg, #fffdf7 0%, #fdf4e2 100%);
+    border: 1px solid #f0e3c8;
+    border-radius: 20px;
+    padding: 4px;
+}
+.kids-svg { display: block; width: 100%; height: auto; max-width: 186px; margin: 0 auto; }
+.kids-step h2 { font-size: 20px; margin: 2px 0 0; }
+.kids-text { font-size: 15px; line-height: 1.9; margin: 0; color: var(--ink); }
+.kids-dhikr {
+    font-size: 16.5px;
+    line-height: 2;
+    font-weight: 600;
+    text-align: center;
+    color: var(--burgundy);
+    background: #fdf4e0;
+    border: 1px solid #eeddba;
+    border-radius: 14px;
+    padding: 10px 12px;
+}
+.kids-tip {
+    font-size: 12.8px;
+    line-height: 1.7;
+    color: var(--ink-2);
+    background: #f7f3ea;
+    border-radius: 12px;
+    padding: 8px 11px;
+    margin: 0;
+}
+.kids-nav { align-items: center; }
+.kids-got { font-size: 12.5px; font-weight: 700; color: var(--gold-deep); }
+.kids-pop {
+    position: absolute;
+    top: 8px;
+    inset-inline-start: 12px;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--gold-deep);
+    background: #fff6e0;
+    border: 1px solid #efdcb2;
+    border-radius: 999px;
+    padding: 3px 10px;
+    animation: kidsPop 600ms ease both;
+}
+@keyframes kidsPop {
+    0% { transform: scale(0.3) translateY(6px); opacity: 0; }
+    55% { transform: scale(1.12) translateY(0); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+.kids-win {
+    text-align: center;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(180deg, #fffaf0 0%, #ffffff 75%);
+}
+.kids-win-badge { font-size: 44px; line-height: 1; }
+.kids-win h2 { font-size: 23px; }
+.kids-win p { color: var(--ink-2); font-size: 14px; }
+.kids-win .kids-stars { margin: 4px 0 2px; }
+@media (prefers-reduced-motion: reduce) {
+    .kids-pop { animation: none; }
+}
+
+/* نجوم العيال: SVG مرسوم */
+.kids-star { width: 15px; height: 15px; display: inline-block; vertical-align: -2px; }
+.kids-st .kids-star { width: 13px; height: 13px; vertical-align: 0; }
+.btn .kids-star { margin-inline-start: 5px; vertical-align: -2px; }
+.kids-got .kids-star { margin-inline-start: 3px; vertical-align: -2px; }
+.kids-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--gold-deep);
+    background: #fdf4e0;
+    border: 1px solid #eeddba;
+    border-radius: 999px;
+    padding: 2px 8px;
+    direction: ltr;
+}
+.kids-dots-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+.kids-pop .kids-star { width: 17px; height: 17px; vertical-align: -3px; }
+.kids-win-badge { color: var(--gold); }
+.kids-win-badge .kids-star { width: 54px; height: 54px; }
+.kids-tip b { color: var(--ink); }
