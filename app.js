@@ -921,7 +921,7 @@ function openInChrome() {
     let left = false;
     const onHide = function () { left = true; };
     try { document.addEventListener('visibilitychange', onHide, { once: true }); } catch (e) {}
-    try { window.location.href = 'intent://' + siteHost() + '/#Intent;scheme=https;package=com.android.chrome;end'; } catch (e) {}
+    try { window.location.href = 'intent://' + siteHost() + '#Intent;scheme=https;package=com.android.chrome;end'; } catch (e) {}
     setTimeout(function () {
         try { document.removeEventListener('visibilitychange', onHide); } catch (e) {}
         if (left) return;
@@ -2117,12 +2117,23 @@ function duaView() {
 
 /* ---------- ١١أ-٢) صورة مشاركة بهوية التطبيق ---------- */
 
-/* عنوان الموقع الحقيقي — بيتحسب من الصفحة نفسها عشان لو النشر اتنقل مايتغيرش */
-function siteUrl() {
-    try { return window.location.origin + '/'; } catch (e) { return 'https://sakina-qatra.surge.sh/'; }
+/* عنوان الموقع الحقيقي — بيتحسب من الصفحة نفسها (المجلد اللي فيه الشرطة الأخيرة)
+   عشان يشتغل على الجذر وعلى /sakina/ وعلى أي دومين من غير ما نكتبه بالإيد. */
+function sitePath() {
+    try {
+        const path = String(window.location.pathname || '/').replace(/[^/]*$/, '');
+        return path || '/';
+    } catch (e) {
+        return '/';
+    }
 }
+
+function siteUrl() {
+    try { return window.location.origin + sitePath(); } catch (e) { return 'https://sakina-prayer.github.io/sakina/'; }
+}
+
 function siteHost() {
-    try { return window.location.host; } catch (e) { return 'sakina-qatra.surge.sh'; }
+    try { return window.location.host + sitePath(); } catch (e) { return 'sakina-prayer.github.io/sakina/'; }
 }
 
 const SHARE_URL = siteHost();
