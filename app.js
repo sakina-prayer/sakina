@@ -8,10 +8,15 @@
 const APP_NAME = 'سَكينة';
 /* تاب المالك/الأدمن: بيظهر بس لصاحب التطبيق.
    الرقم مش مكتوب هنا بشكل صريح — محفوظ كبصمة SHA-256 للرقم بعد توحيد شكله. */
-/* الإدارة مقتصرة على حساب فايربيز بتاع صاحب التطبيق.
-   الـuid ده جاي من التوكن الموقّع من فايربيز (مش من التخزين المحلي)،
-   وقواعد قاعدة البيانات بتسمح للحساب ده بس يقرا بياناته. */
-const ADMIN_UID = 'JTWKeKw2gBYW3PDmmy9PPW1D2kH2';
+/* الإدارة مقتصرة على حسابات فايربيز بتاعة صاحب التطبيق.
+   الـuid جاي من التوكن الموقّع من فايربيز (مش من التخزين المحلي).
+   فايربيز بيدي uid مختلف لكل أصل (origin)، عشان كده فيه أكتر من واحد:
+   الأول هو جهاز صاحب المشروع الحالي، والتاني من أصل الموقع القديم. */
+const ADMIN_UIDS = ['G4KZh2w07YUO3zhhLwB1bpjjXkA3', 'JTWKeKw2gBYW3PDmmy9PPW1D2kH2'];
+const ADMIN_UID = ADMIN_UIDS[0];
+function isAdminUid(value) {
+    return !!value && ADMIN_UIDS.indexOf(value) !== -1;
+}
 
 const CITIES = [
     { id: 'balsfoura', name: 'بلصفورة، سوهاج', lat: 26.52383, lng: 31.73772 },
@@ -537,7 +542,7 @@ function checkAdmin() {
     if (nextUid === adminChecked) return;
     adminChecked = nextUid;
     adminPending = false;
-    const next = !!nextUid && nextUid === ADMIN_UID;
+    const next = isAdminUid(nextUid);
     if (next !== adminUnlocked) {
         adminUnlocked = next;
         if (!next && tab === 'owner' && !gateOpen && !adminPinOk) { tab = 'today'; clearAdminHash(); }
@@ -2607,11 +2612,11 @@ function peopleLoad() {
 
 function peopleUidCard() {
     const who = currentUid();
-    const mine = !!who && who === ADMIN_UID;
+    const mine = isAdminUid(who);
     return '<section class="card"><div class="card-head"><span class="label">UID الجهاز ده</span>'
         + '<span class="badge' + (mine ? '' : ' warn') + '">' + (mine ? 'جهاز صاحب المشروع' : 'مش جهاز صاحب المشروع') + '</span></div>'
         + '<p class="muted" style="direction:ltr;text-align:left;font-size:12.5px;word-break:break-all">' + esc(who || 'مفيش حساب متصل') + '</p>'
-        + '<p class="muted">قواعد فايربيز بتسمح بقراءة الأسماء لـuid واحد بس. لو القايمة مش بتفتح، ابعت الـuid اللي فوق ده.</p></section>';
+        + '<p class="muted">قواعد فايربيز بتسمح بقراءة الأسماء للأجهزة المعتمدة بس. لو القايمة مش بتفتح، ابعت الـuid اللي فوق ده.</p></section>';
 }
 
 function peopleCard() {
@@ -4887,7 +4892,7 @@ if (tab === 'owner' && isAdmin() && adminStats.state === 'idle') setTimeout(load
 if (tab === 'owner' && (adminPinOk || adminUnlocked) && schedState.state === 'idle') setTimeout(loadSchedState, 0);
     if (state.user && state.needsPush && tab !== 'profile' && tab !== 'owner') {
         /* تليفونه هو مايتحبسش أبدًا */
-        if (currentUid() && currentUid() === ADMIN_UID) {
+        if (isAdminUid(currentUid())) {
             state.needsPush = false;
             try { localStorage.setItem(ONBOARD_KEY, '1'); } catch (e) {}
             persist();
