@@ -8,15 +8,10 @@
 const APP_NAME = 'سَكينة';
 /* تاب المالك/الأدمن: بيظهر بس لصاحب التطبيق.
    الرقم مش مكتوب هنا بشكل صريح — محفوظ كبصمة SHA-256 للرقم بعد توحيد شكله. */
-/* الإدارة مقتصرة على حسابات فايربيز بتاعة صاحب التطبيق.
-   الـuid جاي من التوكن الموقّع من فايربيز (مش من التخزين المحلي).
-   فايربيز بيدي uid مختلف لكل أصل (origin)، عشان كده فيه أكتر من واحد:
-   الأول هو جهاز صاحب المشروع الحالي، والتاني من أصل الموقع القديم. */
-const ADMIN_UIDS = ['G4KZh2w07YUO3zhhLwB1bpjjXkA3', 'JTWKeKw2gBYW3PDmmy9PPW1D2kH2'];
-const ADMIN_UID = ADMIN_UIDS[0];
-function isAdminUid(value) {
-    return !!value && ADMIN_UIDS.indexOf(value) !== -1;
-}
+/* الإدارة مقتصرة على حساب فايربيز بتاع صاحب التطبيق.
+   الـuid ده جاي من التوكن الموقّع من فايربيز (مش من التخزين المحلي)،
+   وقواعد قاعدة البيانات بتسمح للحساب ده بس يقرا بياناته. */
+const ADMIN_UID = 'JTWKeKw2gBYW3PDmmy9PPW1D2kH2';
 
 const CITIES = [
     { id: 'balsfoura', name: 'بلصفورة، سوهاج', lat: 26.52383, lng: 31.73772 },
@@ -542,7 +537,7 @@ function checkAdmin() {
     if (nextUid === adminChecked) return;
     adminChecked = nextUid;
     adminPending = false;
-    const next = isAdminUid(nextUid);
+    const next = !!nextUid && nextUid === ADMIN_UID;
     if (next !== adminUnlocked) {
         adminUnlocked = next;
         if (!next && tab === 'owner' && !gateOpen && !adminPinOk) { tab = 'today'; clearAdminHash(); }
@@ -2467,220 +2462,6 @@ function adminStatsCard() {
         + '</section>';
 }
 
-/* ---------- ١٣أ-١ب) قايمة المسجّلين ----------
-   بتقرا users كلها مرة واحدة. قواعد فايربيز بتسمح بالقراءة الكاملة
-   لـuid واحد بس (جهاز صاحب المشروع). أي جهاز تاني بياخد permission_denied،
-   والشاشة بتعرض الـuid بتاعه عشان يتبعت ويتضاف في القواعد.
-
-   حالة الإشعارات: من push/<uid> لو قراءته مسموحة للجهاز ده، وإلا من سجل
-   صندوق الإشعارات (ntfy) اللي الإرسال بيقرا منه — بالربط على خانة uid.
-   الصندوق بيحتفظ بآخر ١٢ ساعة بس، فاللي مسجّل قبل كده ومجدّدش في الفترة دي
-   بيظهر «مش معروفة». مفيش أي كتابة هنا: كله قراءة. */
-const PEOPLE_PAGE_SIZE = 25;
-const PUSH_LOG_SINKS = [
-    'https://ntfy.sh/skina-push-643aa5f597f6/json?poll=1&since=12h',
-    'https://ntfy.envs.net/skina-push-643aa5f597f6/json?poll=1&since=12h'
-];
-let peopleState = { state: 'idle', list: [], page: 0, pushOk: true, logOk: false };
-
-function fmtJoined(value) {
-    if (!value) return '';
-    const ms = typeof value === 'number' ? value : Date.parse(String(value));
-    if (!ms || isNaN(ms)) return '';
-    try {
-        return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(ms));
-    } catch (e) { return ''; }
-}
-
-function fmtAgo(ms) {
-    if (!ms) return '';
-    const diff = Date.now() - ms;
-    if (diff < 0) return '';
-    if (diff < 3600000) {
-        const m = Math.max(1, Math.round(diff / 60000));
-        return 'قبل ' + (m === 1 ? 'دقيقة' : m === 2 ? 'دقيقتين' : latn(m) + ' دقيقة');
-    }
-    if (diff < 86400000) {
-        const h = Math.round(diff / 3600000);
-        return 'قبل ' + (h === 1 ? 'ساعة' : h === 2 ? 'ساعتين' : h <= 10 ? latn(h) + ' ساعات' : latn(h) + ' ساعة');
-    }
-    const d = Math.round(diff / 86400000);
-    return 'قبل ' + (d === 1 ? 'يوم' : d === 2 ? 'يومين' : d <= 10 ? latn(d) + ' أيام' : latn(d) + ' يوم');
-}
-
-/* سجل صندوق الإشعارات: بنجمع آخر رسالة لكل uid من الصندوقين */
-function loadPushLog() {
-    return Promise.all(PUSH_LOG_SINKS.map(function (url) {
-        return fetch(url, { cache: 'no-store' }).then(function (res) {
-            return res.ok ? res.text() : '';
-        }).catch(function () { return ''; });
-    })).then(function (texts) {
-        const byUid = {};
-        let any = false;
-        texts.forEach(function (text) {
-            String(text || '').split('\n').forEach(function (line) {
-                if (!line.trim()) return;
-                let row;
-                try { row = JSON.parse(line); } catch (e) { return; }
-                if (!row || row.event !== 'message') return;
-                let obj;
-                try { obj = JSON.parse(row.message || ''); } catch (e) { return; }
-                if (!obj || !obj.uid) return;
-                any = true;
-                const at = Number(obj.savedAt || 0) || (row.time ? row.time * 1000 : 0);
-                const on = !!(obj.subscription && obj.subscription.endpoint);
-                const prev = byUid[obj.uid];
-                if (!prev || at >= prev.at) byUid[obj.uid] = { on: on, at: at };
-            });
-        });
-        return { ok: any, byUid: byUid };
-    }).catch(function () { return { ok: false, byUid: {} }; });
-}
-
-function peopleLoad() {
-    if (!isAdmin() || !HAS_FIREBASE || !window.firebase || !firebase.database) {
-        peopleState = { state: 'off', list: [], page: 0, pushOk: true, logOk: false };
-        render();
-        return;
-    }
-    if (peopleState.state === 'loading') return;
-    peopleState = { state: 'loading', list: [], page: peopleState.page || 0, pushOk: true, logOk: false };
-    render();
-    const db = firebase.database();
-    /* push قراءة مستقلة: لو اتقفلت، بنرجع لسجل الصندوق */
-    const pushJob = db.ref('push').once('value').then(function (snap) {
-        return { ok: true, val: snap.val() || {} };
-    }).catch(function () {
-        return { ok: false, val: {} };
-    });
-    Promise.all([db.ref('users').once('value'), pushJob, loadPushLog()]).then(function (res) {
-        const usersVal = (res[0] && res[0].val()) || {};
-        const push = res[1] || { ok: false, val: {} };
-        const log = res[2] || { ok: false, byUid: {} };
-        let ghostCount = 0;
-        const list = Object.keys(usersVal).map(function (key) {
-            const rec = usersVal[key] || {};
-            const st = rec.state || {};
-            const me = st.user || {};
-            const joined = me.joinedAt || rec.joinedAt || rec.createdAt || '';
-            const name = String(rec.name || me.name || '').trim();
-            /* الأجهزة اللي فتحت التطبيق ولسه ما سجّلتش بيكتب لها التطبيق نود فاضي
-               (من غير اسم ومن غير تاريخ تسجيل) — دي مش مسجّلين ومش بتتحسب */
-            if (!name && !joined) { ghostCount++; return null; }
-            const p = push.val[key] || null;
-            let notif = null;
-            let notifAt = 0;
-            let notifFrom = '';
-            if (p) {
-                notif = !!(p.subscription && p.subscription.endpoint) && !p.disabled;
-                notifAt = Number(p.savedAt || 0);
-                notifFrom = 'fb';
-            } else if (log.byUid[key]) {
-                notif = !!log.byUid[key].on;
-                notifAt = log.byUid[key].at;
-                notifFrom = 'log';
-            }
-            return {
-                uid: key,
-                name: name,
-                joined: joined,
-                joinedMs: joined ? (Date.parse(String(joined)) || 0) : 0,
-                updatedMs: Number(rec.updatedAt || 0),
-                notif: notif,
-                notifAt: notifAt,
-                notifFrom: notifFrom
-            };
-        });
-        const people = list.filter(function (u) { return u !== null; });
-        /* الأحدث الأول: تاريخ التسجيل، ولو مش متسجّل نرجع لآخر نشاط */
-        people.sort(function (a, b) { return (b.joinedMs || b.updatedMs) - (a.joinedMs || a.updatedMs); });
-        const pages = Math.max(1, Math.ceil(people.length / PEOPLE_PAGE_SIZE));
-        peopleState = {
-            state: 'ok',
-            list: people,
-            ghosts: ghostCount,
-            page: Math.min(peopleState.page || 0, pages - 1),
-            pushOk: push.ok,
-            logOk: log.ok
-        };
-        render();
-    }).catch(function () {
-        peopleState = { state: 'error', list: [], page: 0, pushOk: false, logOk: false };
-        render();
-    });
-}
-
-function peopleUidCard() {
-    const who = currentUid();
-    const mine = isAdminUid(who);
-    return '<section class="card"><div class="card-head"><span class="label">UID الجهاز ده</span>'
-        + '<span class="badge' + (mine ? '' : ' warn') + '">' + (mine ? 'جهاز صاحب المشروع' : 'مش جهاز صاحب المشروع') + '</span></div>'
-        + '<p class="muted" style="direction:ltr;text-align:left;font-size:12.5px;word-break:break-all">' + esc(who || 'مفيش حساب متصل') + '</p>'
-        + '<p class="muted">قواعد فايربيز بتسمح بقراءة الأسماء للأجهزة المعتمدة بس. لو القايمة مش بتفتح، ابعت الـuid اللي فوق ده.</p></section>';
-}
-
-function peopleCard() {
-    if (!isAdmin()) return '';
-    if (peopleState.state === 'idle') setTimeout(peopleLoad, 0);
-    let body = '';
-    if (peopleState.state === 'idle' || peopleState.state === 'loading') {
-        body = '<p class="muted">بقرأ الأسماء…</p>';
-    } else if (peopleState.state === 'off') {
-        body = '<p class="muted">القايمة بتحتاج اتصال بقاعدة البيانات.</p>';
-    } else if (peopleState.state === 'error') {
-        body = '<p class="muted">مش قادر أقرا قايمة المسجّلين من الجهاز ده.</p>'
-            + '<p class="muted">القراءة الكاملة للأسماء مسموحة لجهاز صاحب المشروع بس. ابعت الـuid اللي تحت عشان يتضاف في القواعد.</p>';
-    } else {
-        const list = peopleState.list || [];
-        const total = list.length;
-        const onCount = list.filter(function (u) { return u.notif === true; }).length;
-        const unknownCount = list.filter(function (u) { return u.notif === null; }).length;
-        const pages = Math.max(1, Math.ceil(total / PEOPLE_PAGE_SIZE));
-        const page = Math.min(peopleState.page || 0, pages - 1);
-        const start = page * PEOPLE_PAGE_SIZE;
-        const slice = list.slice(start, start + PEOPLE_PAGE_SIZE);
-        const rows = slice.length ? slice.map(function (u, i) {
-            let badge = '';
-            if (u.notif === null) {
-                badge = '<span class="badge">إشعارات مش معروفة</span>';
-            } else if (u.notif) {
-                badge = '<span class="badge" style="background:rgba(46,125,82,.12);color:#2e7d52">إشعارات مفعّلة</span>';
-            } else {
-                badge = '<span class="badge" style="background:rgba(36,26,23,.07);color:#8a7460">إشعارات مقفولة</span>';
-            }
-            const when = u.joined ? 'سجّل ' + fmtJoined(u.joined) : 'تاريخ التسجيل مش متسجّل';
-            const fresh = (u.notif && u.notifFrom === 'log' && u.notifAt) ? ' · ' + fmtAgo(u.notifAt) : '';
-            return '<div class="admin-person">'
-                + '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px">'
-                + '<span class="admin-person-name">' + latn(start + i + 1) + '. ' + esc(u.name || 'بدون اسم') + '</span>'
-                + badge + '</div>'
-                + '<span class="admin-person-meta">' + esc(when + fresh) + '</span></div>';
-        }).join('') : '<p class="muted">لسه مفيش حد مسجّل.</p>';
-        const pager = pages > 1 ? '<div class="chips" style="justify-content:space-between;align-items:center;margin-top:12px">'
-            + '<button class="btn ghost small" data-act="people-page" data-page="' + (page - 1) + '"' + (page <= 0 ? ' disabled' : '') + '>‹ الأحدث</button>'
-            + '<span class="muted">صفحة ' + latn(page + 1) + ' من ' + latn(pages) + '</span>'
-            + '<button class="btn ghost small" data-act="people-page" data-page="' + (page + 1) + '"' + (page >= pages - 1 ? ' disabled' : '') + '>الأقدم ›</button>'
-            + '</div>' : '';
-        let note = '';
-        if (!peopleState.pushOk && peopleState.logOk) {
-            note = 'حالة الإشعارات من سجل صندوق الإشعارات (آخر ١٢ ساعة) — اللي مجدّدش اشتراكه في الفترة دي بيظهر «مش معروفة».';
-        } else if (!peopleState.pushOk && !peopleState.logOk) {
-            note = 'سجل الإشعارات مش متاح من الجهاز ده — حالة الإشعارات مش ظاهرة.';
-        }
-        body = '<div class="prayer-row"><span class="prayer-name">عدد المسجّلين</span>'
-            + '<span class="prayer-time" style="font-size:15px;color:var(--ink);font-weight:600">' + latn(total) + '</span></div>'
-            + '<div class="prayer-row"><span class="prayer-name">إشعاراتهم شغالة</span>'
-            + '<span class="prayer-time" style="font-size:15px;color:var(--ink);font-weight:600">' + latn(onCount) + '</span></div>'
-            + rows + pager
-            + (note ? '<p class="muted">' + note + '</p>' : '')
-            + (peopleState.ghosts ? '<p class="muted">وفي ' + latn(peopleState.ghosts) + ' أجهزة فتحوا التطبيق ولسه ما سجّلوش — مش محسوبين في العدد.</p>' : '')
-            + (unknownCount ? '<p class="muted">و' + latn(unknownCount) + ' من غير حالة معروفة.</p>' : '');
-    }
-    return '<section class="card"><div class="card-head"><span class="label">المسجّلين</span>'
-        + '<button class="chip" data-act="people-refresh">تحديث</button></div>' + body + '</section>'
-        + peopleUidCard();
-}
-
 let pushDiag = { state: 'idle' };
 
 function fmtDay(ms) {
@@ -3101,7 +2882,6 @@ function ownerView() {
     const full = adminPinOk || adminUnlocked;
     const secs = [
         { key: 'devices', name: 'الأجهزة' },
-        { key: 'people', name: 'المسجّلين' },
         { key: 'notify', name: 'الإشعارات' },
         { key: 'sched', name: 'الجدولة', only: full },
         { key: 'tools', name: 'الأدوات' },
@@ -3115,9 +2895,7 @@ function ownerView() {
     }).join('') + '</div>';
 
     let body = '';
-    if (adminSection === 'people') {
-        body = peopleCard();
-    } else if (adminSection === 'devices') {
+    if (adminSection === 'devices') {
         body = adminStatsCard()
             + '<section class="card"><div class="card-head"><span class="label">إحصائياتك</span></div>' + rows + '</section>';
     } else if (adminSection === 'notify') {
@@ -4487,9 +4265,14 @@ const KIDS_SALAH = [
     { id: 's8', art: 'sujud2', title: 'السجدة التانية',
       text: 'اسجد تاني زي الأول، وبعدها تقوم للركعة اللي بعدها.' },
     { id: 's9', art: 'tashahhud', title: 'التشهد',
-      text: 'في آخر الصلاة اقعد واقرأ التحيات، وصلّي على النبي ﷺ.',
+      text: 'في آخر الصلاة اقعد، واقرأ التحيات، وبعدها الصلاة الإبراهيمية.',
       dhikr: 'التحيات لله والصلوات والطيبات، السلام عليك أيها النبي ورحمة الله وبركاته، السلام علينا وعلى عباد الله الصالحين، أشهد أن لا إله إلا الله وأشهد أن محمدًا عبده ورسوله.',
-      ref: 'رواه مسلم ٤٠٢' },
+      ref: 'رواه مسلم ٤٠٢',
+      more: {
+          label: 'وبعدها الصلاة الإبراهيمية',
+          text: 'اللهم صل على محمد وعلى آل محمد، كما صليت على إبراهيم وعلى آل إبراهيم، وبارك على محمد وعلى آل محمد، كما باركت على إبراهيم وعلى آل إبراهيم، إنك حميد مجيد.',
+          ref: 'رواه البخاري ٣٣٧٠'
+      } },
     { id: 's10', art: 'tasleem', title: 'التسليم',
       text: 'لفّ راسك يمين وقول: السلام عليكم ورحمة الله، وبعدها شمال. كده الصلاة خلصت.',
       dhikr: 'السلام عليكم ورحمة الله' }
@@ -4669,8 +4452,15 @@ function kidsStepView() {
         return '<span class="kids-dot' + (done[item.id] ? ' on' : '') + (index === kidsStep ? ' now' : '') + '"></span>';
     }).join('');
     const dhikr = step.dhikr ? '<div class="kids-dhikr">' + esc(step.dhikr) + '</div>' : '';
+    const more = step.more
+        ? '<span class="kids-sub">' + esc(step.more.label) + '</span>'
+            + '<div class="kids-dhikr">' + esc(step.more.text) + '</div>'
+            + (step.more.ref ? '<span class="tip-ref">' + esc(step.more.ref) + '</span>' : '')
+        : '';
     const tip = step.tip ? '<p class="kids-tip"><b>نصيحة:</b> ' + esc(step.tip) + '</p>' : '';
     const ref = step.ref ? '<span class="tip-ref">' + esc(step.ref) + '</span>' : '';
+    /* لو الخطوة فيها جزئين، مصدر كل جزء ييجي تحته هو، مش تحت الجزء التاني */
+    const refTop = step.more ? ref : '';
     const pop = kidsCelebrate === step.id ? '<span class="kids-pop" dir="ltr">+1' + kidsStar() + '</span>' : '';
     const next = kidsStep < list.length - 1;
     const mainBtn = got
@@ -4686,8 +4476,10 @@ function kidsStepView() {
         + '<h2>' + esc(step.title) + '</h2>'
         + '<p class="kids-text">' + esc(step.text) + '</p>'
         + dhikr
+        + refTop
+        + more
         + tip
-        + ref
+        + (step.more ? '' : ref)
         + '<div class="chips kids-nav">'
         + (kidsStep > 0 ? '<button class="btn ghost small" data-act="kids-prev">السابق</button>' : '')
         + (got ? '<span class="kids-got">الخطوة دي خلصت' + kidsStar() + '</span>' : '')
@@ -4892,7 +4684,7 @@ if (tab === 'owner' && isAdmin() && adminStats.state === 'idle') setTimeout(load
 if (tab === 'owner' && (adminPinOk || adminUnlocked) && schedState.state === 'idle') setTimeout(loadSchedState, 0);
     if (state.user && state.needsPush && tab !== 'profile' && tab !== 'owner') {
         /* تليفونه هو مايتحبسش أبدًا */
-        if (isAdminUid(currentUid())) {
+        if (currentUid() && currentUid() === ADMIN_UID) {
             state.needsPush = false;
             try { localStorage.setItem(ONBOARD_KEY, '1'); } catch (e) {}
             persist();
@@ -5545,20 +5337,6 @@ document.addEventListener('click', function (event) {
     if (act === 'admin-sec') {
         adminSection = el.getAttribute('data-sec') || 'devices';
         render();
-        return;
-    }
-    if (act === 'people-refresh') {
-        peopleState = { state: 'idle', list: [], page: 0, pushOk: true, logOk: false };
-        render();
-        return;
-    }
-    if (act === 'people-page') {
-        const next = Number(el.getAttribute('data-page'));
-        if (!isNaN(next) && next >= 0) {
-            peopleState.page = next;
-            render();
-            window.scrollTo(0, 0);
-        }
         return;
     }
     if (act === 'sched-add') {

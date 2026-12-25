@@ -2324,3 +2324,12 @@ body {
 .kids-win-badge { color: var(--gold); }
 .kids-win-badge .kids-star { width: 54px; height: 54px; }
 .kids-tip b { color: var(--ink); }
+
+/* فاصل صغير بين التحيات والصلاة الإبراهيمية */
+.kids-sub {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--gold-deep);
+    text-align: center;
+    margin-top: 2px;
+}
